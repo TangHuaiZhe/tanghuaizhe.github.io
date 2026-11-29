@@ -1,6 +1,6 @@
 ---
 layout: home
-title: 唐怀哲的个人知识站
+title: 个人知识站
 description: 投资研究、数学与机器学习课程、工程实践和生活工具。
 ---
 
@@ -8,7 +8,7 @@ description: 投资研究、数学与机器学习课程、工程实践和生活�
   <section class="hero">
     <div class="shell hero__inner">
       <div class="hero__copy">
-        <p class="eyebrow">唐怀哲的个人知识站</p>
+        <p class="eyebrow">NullPointException · 个人知识站</p>
         <h1>研究清楚，<br>再把它做成能用的东西。</h1>
         <p class="hero__summary">这里收录我的投资研究、数学与机器学习课程、工程知识体系，以及从真实需求出发做成的工具。</p>
         <a class="primary-link" href="#project-directory">
