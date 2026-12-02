@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="从随机排列与调和求和推导 1/e 法则，含完整证明、概率曲线和有限人数计算器。">
+  <title>秘书问题：为什么最优观察比例是 1/e？</title>
+  <link rel="stylesheet" href="/assets/css/math-course.css">
+  <link rel="stylesheet" href="style.css">
+  <script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+  <script defer src="strategy.js"></script>
+</head>
+<body>
+  <header class="topbar"><div class="wrap topbar-inner"><a class="brand" href="/#math-ai">数学学习 · 课程目录</a><nav aria-label="课程导航"><a href="/prime-number-theorem/">素数定理</a><a href="/lagrange-multiplier/">拉格朗日乘数法</a></nav></div></header>
+  <main class="wrap">
+    <header class="hero"><h1>秘书问题</h1><p class="lead">为什么最优观察比例是 1/e？</p></header>
+    <p id="math-status" class="math-status" role="status">公式加载中…</p>
+    <noscript><p>开启浏览器脚本后可渲染公式并使用计算器。</p></noscript>
+    <nav class="toc" aria-label="本文目录"><h2>阅读路线</h2><ol><li><a href="#model">建立数学模型</a></li><li><a href="#tradeoff">为什么观察时间太长或太短都不好？</a></li><li><a href="#probability">推导成功概率</a></li><li><a href="#limit">自然常数 e 是怎么出现的？</a></li><li><a href="#curve">直观感受这个概率函数</a></li><li><a href="#half">为什么原文的50%策略不只有25%的成功率？</a></li><li><a href="#finite">如果候选人数很少，37%仍然成立吗？</a></li><li><a href="#optimality">为什么这是全局最优策略，而不仅仅是某类策略中的最优？</a></li><li><a href="#applications">这个模型在现实生活中的意义</a></li><li><a href="#ideas">这个问题背后的数学思想</a></li></ol></nav>
+    <article>
+      <div class="callout">
+      <p>这个问题在数学上被称为<strong>秘书问题（Secretary Problem）</strong>，也叫最佳选择问题（Best Choice Problem），属于最优停止理论（Optimal Stopping Theory）。</p>
+<p>它真正研究的是：</p>
+<p><strong>当候选对象依次出现、未来不可知、过去的选择不可撤回时，应该在什么时候停止观察，开始做出决策，才能最大化选中全局最优对象的概率？</strong></p>
+<p>其中最有意思的是，自然常数 \(e\) 并不是人为设定的，而是从概率计算和极值求解中自然产生的。</p>
+      </div>
+      <section id="model">
+<h2>一、建立数学模型</h2>
+<p>假设你一生中会遇到 \(n\) 个潜在伴侣，满足以下条件：</p>
+<ul><li>所有候选人的出现顺序完全随机。</li><li>每个人都有确定的综合排名，且没有并列。</li><li>你能够判断当前遇到的人是否比之前所有人优秀，但不知道其全局排名。</li><li>一旦拒绝某个人，就不能重新选择他。</li><li>一旦接受某个人，整个选择过程立即结束。</li><li>唯一目标是选中排名第一的人，而非选中一个足够优秀的人。</li></ul>
+<p>现在，我们把整个过程分为两个阶段：</p>
+<p><strong>观察阶段</strong></p>
+<p>拒绝前 r 个人，建立评价基准。</p>
+<p><strong>选择阶段</strong></p>
+<p>接受第一个超过历史最高水平的人。</p>
+<p>我们真正需要求解的问题就是：\(r\) 应该取多大？</p>
+</section>
+<section id="tradeoff">
+<h2>二、为什么观察时间太长或太短都不好？</h2>
+<p>假设你一生会遇到100个人。</p>
+<div class="scroll"><table class="symbol-table"><thead><tr><th>观察人数</th><th>潜在问题</th></tr></thead><tbody><tr><td>0人</td><td>直接选择第一个人，成功率仅1%</td></tr><tr><td>5人</td><td>样本太少，评价基准可能过低</td></tr><tr><td>20人</td><td>有了一定经验，但仍可能过早选择</td></tr><tr><td>37人</td><td>观察与选择之间达到近似最佳平衡</td></tr><tr><td>50人</td><td>基准较高，但可能已经错过最佳对象</td></tr><tr><td>90人</td><td>极有可能已经错过最佳对象</td></tr><tr><td>99人</td><td>只能寄希望于最后一个人</td></tr></tbody></table></div>
+<p>这里存在一个经典的矛盾：</p>
+<ul><li>观察得越久，你越容易识别优秀的人。</li><li>观察得越久，你也越容易错过真正最优秀的人。</li></ul>
+<p>数学的作用就是找到这两种风险之间的最佳平衡点。</p>
+</section>
+<section id="probability">
+<h2>三、推导成功概率</h2>
+<p>这是整个问题最核心的部分。</p>
+<p>假设你拒绝前 \(r\) 个人，而全局最优秀的人恰好出现在第 \(k\) 个位置。</p>
+<h3>1. 最优秀的人出现在第 k 个位置的概率</h3>
+<p>由于出现顺序完全随机，每一个位置的概率都是相等的：</p>
+<div class="formula">\[
+P(\text{最佳对象位于第 }k\text{ 位})
+=\frac{1}{n}
+\]</div>
+<p>显然，必须满足 \(k&gt;r\)，否则你已经在观察阶段拒绝了最佳对象。</p>
+<h3>2. 什么情况下，你能够坚持到第 k 个人？</h3>
+<p>假设总共有10个人，观察期为前3个人，而最佳对象出现在第8个位置。</p>
+<p>成功的情况（数字代表全局排名，1为最优）</p>
+<figure><div class="scroll"><table class="symbol-table ranks"><thead><tr><th scope="col">位置</th><th scope=col>1</th><th scope=col>2</th><th scope=col>3</th><th scope=col>4</th><th scope=col>5</th><th scope=col>6</th><th scope=col>7</th><th scope=col>8</th><th scope=col>9</th><th scope=col>10</th></tr></thead><tbody><tr><th scope="row">排名</th><td class="observed">7</td><td class="observed">2</td><td class="observed">5</td><td class="">6</td><td class="">4</td><td class="">9</td><td class="">3</td><td class="selected">1</td><td class="">8</td><td class="">10</td></tr></tbody></table></div><figcaption>前 3 位为观察期。第 8 位刷新纪录并被选中。</figcaption></figure>
+<p>失败的情况</p>
+<figure><div class="scroll"><table class="symbol-table ranks"><thead><tr><th scope="col">位置</th><th scope=col>1</th><th scope=col>2</th><th scope=col>3</th><th scope=col>4</th><th scope=col>5</th><th scope=col>6</th><th scope=col>7</th><th scope=col>8</th><th scope=col>9</th><th scope=col>10</th></tr></thead><tbody><tr><th scope="row">排名</th><td class="observed">7</td><td class="observed">5</td><td class="observed">8</td><td class="">6</td><td class="selected">2</td><td class="">9</td><td class="">3</td><td class="">1</td><td class="">4</td><td class="">10</td></tr></tbody></table></div><figcaption>前 3 位为观察期。<strong>修正</strong>：观察基准是第 5 名。第 4 位的第 6 名未超过基准，第 5 位的第 2 名触发停止。</figcaption></figure>
+<p>在第一种情况下，观察阶段已经遇到了排名第二的人。因此，后面出现的任何人都无法让你提前停止，直到排名第一的人出现。</p>
+<p>在第二种情况下，观察阶段的最高标准仅为第五名。当第二名出现时，你就会提前做出选择。</p>
+<p>由此可以得到一个非常关键的结论：</p>
+<p><strong>要成功选中第 \(k\) 位的最佳对象，前 \(k-1\) 个人中最优秀的那个人，必须出现在前 \(r\) 个位置内。</strong></p>
+<p>注意，这个人不一定是全局第二名，只需要是最佳对象出现之前的最高纪录保持者。</p>
+<p>由于前 \(k-1\) 个人的排列也是随机的，这个人出现在前 \(r\) 个位置的概率为：</p>
+<div class="formula">\[
+P(\text{没有提前停止}\mid k)
+=\frac{r}{k-1}
+\]</div>
+<h3>3. 计算总成功概率</h3>
+<p>将上述两个概率相乘，得到最佳对象出现在第 \(k\) 位且成功选中他的概率：</p>
+<div class="formula">\[
+P_k=\frac{1}{n}\cdot\frac{r}{k-1}
+\]</div>
+<p>最佳对象可以出现在第 \(r+1\) 位、第 \(r+2\) 位，一直到第 \(n\) 位。</p>
+<p>因此，将所有情况相加：</p>
+<div class="formula">\[
+P(r)=\sum_{k=r+1}^{n}
+\frac{1}{n}\cdot\frac{r}{k-1}
+\]</div>
+<p>整理得到：</p>
+<div class="formula">\[
+\boxed{
+P(r)=\frac{r}{n}
+\sum_{j=r}^{n-1}\frac{1}{j}
+}
+\]</div>
+<p>这就是该策略成功概率的精确表达式。</p>
+<p><strong>补充：</strong> 该式适用于 \(1\le r&lt;n\)。若 \(r=0\)，直接选第一人，成功率为 \(1/n\)；若 \(r=n\)，始终观察，成功率为 0。</p>
+</section>
+<section id="limit">
+<h2>四、自然常数 e 是怎么出现的？</h2>
+<p>当候选人数 \(n\) 足够大时，我们可以使用积分近似求和：</p>
+<div class="formula">\[
+\sum_{j=r}^{n-1}\frac{1}{j}
+\approx
+\int_r^n\frac{1}{t}\,dt
+\]</div>
+<p>而 \(1/t\) 的积分恰好是自然对数：</p>
+<div class="formula">\[
+=\ln n-\ln r
+=\ln\frac{n}{r}
+\]</div>
+<p>代入原来的概率公式：</p>
+<div class="formula">\[
+P(r)\approx\frac{r}{n}\ln\frac{n}{r}
+\]</div>
+<p>现在令：</p>
+<div class="formula">\[
+x=\frac{r}{n}
+\]</div>
+<p>其中 \(x\) 就是观察阶段占整个过程的比例。</p>
+<p>于是，问题被简化为：</p>
+<div class="formula">\[
+\boxed{P(x)=-x\ln x}
+\]</div>
+<p>我们只需要找到使这个函数达到最大值的 \(x\)。</p>
+<h3>求导寻找极值</h3>
+<p>利用乘积求导法则：</p>
+<div class="formula">\[
+P'(x)=-\ln x-1
+\]</div>
+<p>令导数等于零：</p>
+<div class="formula">\[
+-\ln x-1=0
+\]</div>
+<p>所以：</p>
+<div class="formula">\[
+\ln x=-1
+\]</div>
+<p>两边取指数：</p>
+<div class="formula">\[
+\boxed{x=e^{-1}=\frac{1}{e}}
+\]</div>
+<p>再计算二阶导数：</p>
+<div class="formula">\[
+P''(x)=-\frac{1}{x}&lt;0
+\]</div>
+<p>说明这确实是最大值点。</p>
+<p>因此，最优观察比例为：</p>
+<div class="formula">\[
+\boxed{x^*=\frac{1}{e}\approx36.788\%}
+\]</div>
+<p>把它代回成功概率公式：</p>
+<div class="formula">\[
+\begin{aligned}
+P(x^*)&amp;=-\frac{1}{e}\ln\frac{1}{e}\\
+&amp;=-\frac{1}{e}(-1)\\
+&amp;=\frac{1}{e}
+\end{aligned}
+\]</div>
+<p>最终得到一个非常漂亮的结果：</p>
+<p><strong>最优观察比例和最大成功概率，在无限候选人数的极限下，恰好都等于 \(1/e\)。</strong></p>
+</section>
+<section id="curve">
+<h2>五、直观感受这个概率函数</h2>
+<div class="callout">
+<div class="slider-row"><label for="ratio">观察阶段比例</label><input id="ratio" type="range" min="0" max="100" step="0.1" value="36.8" aria-describedby="curve-caption"><output id="ratio-output" for="ratio">36.79%</output></div>
+<p>选中最佳对象的概率 <output id="probability" for="ratio">36.79%</output></p>
+<div class="slider-row"><button type="button" id="choose-now">立即选择</button><button type="button" id="reset-ratio">恢复最优值</button><button type="button" id="observe-all">始终观察</button></div>
+<figure><svg viewBox="0 0 520 268" width="520" role="img" aria-labelledby="curve-title">
+<title id="curve-title">观察比例与选中最佳对象的极限成功概率</title>
+<path d="M52 20 V220 H490" fill="none" stroke="#64748b"/>
+<path d="M52 120 H490 M52 20 H490" fill="none" stroke="#cbd5e1" stroke-dasharray="4 4"/>
+<g fill="#475569" font-size="15"><text x="6" y="25">40%</text><text x="6" y="125">20%</text><text x="22" y="225">0%</text><text x="45" y="244">0%</text><text x="253" y="244">50%</text><text x="455" y="244">100%</text><text x="230" y="263">观察比例</text></g>
+<path id="probability-curve" fill="none" stroke="#2563eb" stroke-width="3"/>
+<path id="ratio-marker" fill="none" stroke="#7c3aed" stroke-dasharray="4 3"/>
+<circle id="probability-marker" r="5" fill="#7c3aed"/>
+</svg><figcaption id="curve-caption">纵轴为极限成功概率。0% 处取连续延拓值 0，有限人数时立即选择的成功率为 1/候选人数。</figcaption></figure>
+</div>
+<p>可以拖动滑块，观察不同策略下的成功概率。</p>
+<div class="scroll"><table class="symbol-table"><thead><tr><th>观察比例</th><th>成功概率（极限近似）</th></tr></thead><tbody><tr><td>5%</td><td>14.98%</td></tr><tr><td>10%</td><td>23.03%</td></tr><tr><td>20%</td><td>32.19%</td></tr><tr><td>30%</td><td>36.12%</td></tr><tr><td><strong>36.79%</strong></td><td><strong>36.79%</strong></td></tr><tr><td>50%</td><td>34.66%</td></tr><tr><td>60%</td><td>30.65%</td></tr><tr><td>70%</td><td>24.97%</td></tr><tr><td>90%</td><td>9.48%</td></tr></tbody></table></div>
+<p>注意曲线在最高点附近相当平缓。即使观察比例是30%或者45%，成功概率也没有明显下降。</p>
+<p>这意味着37%并不是一个需要极其精确执行的数字。</p>
+</section>
+<section id="half">
+<h2>六、为什么原文的50%策略不只有25%的成功率？</h2>
+<p>原文给出的25%是一个成功概率的下界，而不是全部成功概率。</p>
+<p>它只考虑了：</p>
+<ul><li>全局第二名出现在观察阶段。</li><li>全局第一名出现在选择阶段。</li></ul>
+<p>但即使全局第二名也出现在选择阶段，你依然有可能成功，只要第一名比第二名更早出现，且期间没有其他超过观察基准的人。</p>
+<p>根据我们推导的公式，50%策略的实际极限成功概率为：</p>
+<div class="formula">\[
+\begin{aligned}
+P(0.5)&amp;=-0.5\ln(0.5)\\
+&amp;=\frac{\ln2}{2}\\
+&amp;\approx34.66\%
+\end{aligned}
+\]</div>
+<p>所以，从50%策略优化到37%策略，实际只提升了约2.13个百分点。</p>
+<p>严格来说，对于固定人数且均分上下半场的模型，第一名与第二名的位置并非完全独立，原文的25%也是大样本下的近似值。</p>
+<p><strong>补充：固定偶数人数的精确计算。</strong> 第一名位于后半场的概率为 \(1/2\)。给定第一名已在后半场，剩余 \(n-1\) 个位置中有 \(n/2\) 个在前半场，所以
+\[
+P(\text{第一名在后且第二名在前})
+=\frac12\cdot\frac{n/2}{n-1}=\frac{n}{4(n-1)}.
+\]
+这个事件保证策略成功，因而给出有限人数下的下界。</p>
+</section>
+<section id="finite">
+<h2>七、如果候选人数很少，37%仍然成立吗？</h2>
+<p>不完全成立。37%法则是候选人数趋于无穷时的极限结论。</p>
+<p>对于有限人数，需要使用前面推导的精确公式进行求解。</p>
+<h3>有限候选人数的最优策略计算器</h3>
+<div class="callout">
+<div class="slider-row"><label for="count">候选总人数</label><input id="count" type="range" min="2" max="200" step="1" value="100"><output id="count-output" for="count"></output></div>
+<dl class="strategy-results">
+<div><dt>最优观察人数</dt><dd><output id="optimal-count" for="count"></output></dd></div>
+<div><dt>最大成功概率</dt><dd><output id="optimal-probability" for="count"></output></dd></div>
+<div><dt>实际最优观察比例</dt><dd><output id="optimal-ratio" for="count"></output></dd></div>
+<div><dt>开始选择的位置</dt><dd><output id="start-position" for="count"></output></dd></div>
+</dl>
+<div class="stage-bar" aria-hidden="true"><span id="observe-width"></span></div>
+<p class="stage-key">紫色为观察阶段，蓝色为选择阶段。</p>
+<p id="tie-note" hidden></p>
+</div>
+<p>随着人数增加，最优观察比例和最优成功概率都会逐渐趋近于36.79%。</p>
+</section>
+<section id="optimality">
+<h2>八、为什么这是全局最优策略，而不仅仅是某类策略中的最优？</h2>
+<p>前面实际上证明的是：在采用先观察、再选择的策略时，37%是最佳观察比例。</p>
+<p>还需要解释为什么其他更复杂的策略不能做得更好。</p>
+<p>这可以通过动态规划（Dynamic Programming）来理解。</p>
+<p>当第 \(k\) 个人出现时，只有两种情况：</p>
+<ul><li>他不是目前遇到的最优秀的人，那么选择他必然失败，因为之前已经出现过比他更优秀的人。</li><li>他是目前遇到的最优秀的人，那么他成为全局最优对象的条件概率为 \(k/n\)。</li></ul>
+<p>因此，如果现在遇到了一个刷新历史纪录的人，立即接受他的成功概率为：</p>
+<div class="formula">\[
+P(\text{立即接受})=\frac{k}{n}
+\]</div>
+<p>随着时间推移，这个概率越来越大。</p>
+<p>与此同时，继续等待所能获得的最优成功概率不会增加，因为你剩余的选择机会越来越少。</p>
+<p>连续极限下，立即接受纪录保持者与继续等待的成功概率比较。</p>
+<p>在某一个临界点之前，继续等待的价值更高；在临界点之后，只要遇到刷新历史纪录的人，立即接受的价值就更高。</p>
+<p>因此，最优策略必然具有一个<strong>阈值结构（Threshold Structure）</strong>，而前面的求导过程恰好找到了这个阈值。</p>
+<p><strong>补充：有限人数下的全局最优证明。</strong> 令 \(V_k\) 为第 \(k\) 人出现之前、尚未接受任何人时，从此刻起的最优成功概率，边界为 \(V_{n+1}=0\)。固定 \(n\) 时，每人的到达相对名次（在已到达者中的名次）独立且均匀分布在 \(1,\ldots,k\)。这是因为任意一串合法的到达相对名次都能通过逐次插入唯一还原一个全局排列。当前是否刷新纪录因而与既往相对名次独立，概率为 \(1/k\)。</p>
+<p>给定已观察到的相对名次，第 \(k\) 位刷新纪录时，他是全局第一的概率为 \(k/n\)。理由是前 \(k\) 人的全局排名集合是均匀抽取的，且与这 \(k\) 人内部的相对顺序独立。只要该集合包含第一名，当前纪录保持者就是第一名。</p>
+<p>遇到非纪录保持者时可继续等待，成功概率为 \(V_{k+1}\)。遇到纪录保持者时取立即接受和继续等待两者中的较高值。后向递推得到
+\[
+\boxed{V_k=V_{k+1}+\frac1k\max\left(\frac{k}{n}-V_{k+1},0\right)}.
+\]
+因此 \(V_k\ge V_{k+1}\)，而 \(k/n\) 随 \(k\) 上升。一旦 \(k/n\ge V_{k+1}\)，此后遇到纪录保持者都可以接受；等号时接受或等待同样最优。这就证明了阈值策略在所有只使用到达相对名次的策略中达到全局最优。</p>
+<p><strong>补充：从有限人数到极限。</strong> 由 \(1/t\) 单调递减，对 \(1\le r&lt;n\) 有
+\[
+0\le P(r)-\frac{r}{n}\ln\frac{n}{r}\le\frac1n.
+\]
+上界来自求和与积分的差不超过 \(1/r\)。连同两端点，这给出一致趋近，因此有限人数的最优观察比例趋于极限曲线的唯一最大点 \(1/e\)，最大成功概率也趋于 \(1/e\)。有限人数的整数取整可产生并列最优阈值。</p>
+</section>
+<section id="applications">
+<h2>九、这个模型在现实生活中的意义</h2>
+<p>秘书问题并不局限于婚恋，它可以推广到许多不可逆的序贯决策场景。</p>
+<div class="scroll"><table class="symbol-table"><thead><tr><th>场景</th><th>观察阶段</th><th>选择阶段</th></tr></thead><tbody><tr><td>招聘员工</td><td>面试、建立人才评价标准</td><td>录用超过标准的人</td></tr><tr><td>购买房产</td><td>看房、建立市场认知</td><td>选择超过标准的房源</td></tr><tr><td>寻找工作</td><td>了解岗位和薪酬水平</td><td>接受符合条件的机会</td></tr><tr><td>投资机会</td><td>研究行业与企业</td><td>选择超过既有标准的机会</td></tr><tr><td>寻找伴侣</td><td>认识自己与他人</td><td>建立长期关系</td></tr></tbody></table></div>
+<p>不过，现实生活与数学模型存在几个根本区别：候选人数未知，出现顺序未必随机，过去的机会可能重新出现，评价标准会随时间改变，而且选中第二名与第一名的实际价值可能相差很小。</p>
+<p>如果目标从“必须选中第一名”变为“最大化所选对象的期望价值”，最优策略也会随之改变。</p>
+<p>所以，37%法则不能直接等同于现实中最优的结婚年龄、投资时点或者买房时点。</p>
+</section>
+<section id="ideas">
+<h2>十、这个问题背后的数学思想</h2>
+<p>这个问题最值得理解的，并不是37%这个数字，而是三个更普遍的数学思想：</p>
+<p><strong>探索与利用（Exploration vs. Exploitation）</strong>：需要先投入一定资源认识世界、获得信息，然后利用这些信息做出决策。这也是强化学习中的核心问题之一。</p>
+<p><strong>最优停止（Optimal Stopping）</strong>：继续等待本身具有价值，但同时也存在机会成本。当立即行动的预期收益超过继续等待的价值时，就应该停止。</p>
+<p><strong>边际收益与边际成本（Marginal Benefit and Marginal Cost）</strong>：观察时间增加带来的信息收益，必须与错失最佳机会的风险进行权衡。两者达到平衡的地方，就是概率函数的极值点。</p>
+<p>秘书问题给出的结论是，即使你拥有完美的相对评价能力，采用数学上最优的决策策略，面对随机出现且不可逆的机会，选中全局最优对象的概率也只有约37%。</p>
+<p><strong>理性决策并不能消除不确定性，它只能在不确定性所允许的范围内，实现最优。</strong></p>
+</section>
+    </article>
+    <footer>数学学习课程 · 2026</footer>
+  </main>
+</body>
+</html>

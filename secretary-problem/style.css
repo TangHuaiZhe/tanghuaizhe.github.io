@@ -1,0 +1,74 @@
+.ranks th,
+.ranks td {
+  text-align: center;
+  white-space: nowrap;
+}
+
+.observed {
+  background: #ede9fe;
+}
+
+.selected {
+  background: #dbeafe;
+  color: #1e40af;
+  font-weight: 700;
+}
+
+.slider-row button {
+  padding: .4rem .65rem;
+  font: inherit;
+  font-size: .9rem;
+  color: #1e40af;
+  background: white;
+  border: 1px solid #b8c9ea;
+  border-radius: .4rem;
+  cursor: pointer;
+}
+
+.slider-row input {
+  max-width: 100%;
+}
+
+.strategy-results {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .75rem;
+}
+
+.strategy-results dd {
+  margin: 0;
+  font-weight: 700;
+}
+
+.stage-bar {
+  height: .65rem;
+  border-radius: 1rem;
+  overflow: hidden;
+  background: var(--blue);
+}
+
+.stage-bar span {
+  display: block;
+  height: 100%;
+  background: var(--violet);
+}
+
+.stage-key {
+  color: var(--muted);
+  font-size: .875rem;
+}
+
+article .callout figure {
+  margin-bottom: 0;
+}
+
+@media (max-width: 420px) {
+  article .callout {
+    padding-inline: 12px;
+  }
+
+  .ranks th,
+  .ranks td {
+    padding-inline: 6px;
+  }
+}

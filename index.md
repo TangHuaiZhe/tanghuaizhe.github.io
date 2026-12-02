@@ -19,7 +19,7 @@ description: 投资研究、数学与机器学习课程、工程实践和生活�
         </a>
       </div>
       <dl class="hero__facts" aria-label="站点内容概览">
-        <div><dt>已发布项目</dt><dd>13</dd></div>
+        <div><dt>已发布项目</dt><dd>14</dd></div>
         <div><dt>内容主题</dt><dd>4</dd></div>
         <div><dt>主要形式</dt><dd>研究 · 课程 · 工具</dd></div>
       </dl>
@@ -29,7 +29,7 @@ description: 投资研究、数学与机器学习课程、工程实践和生活�
   <nav class="category-nav" aria-label="内容分类">
     <div class="shell category-nav__inner">
       <a href="#research"><span>投资与数据</span><small>02</small></a>
-      <a href="#math-ai"><span>数学与机器学习</span><small>05</small></a>
+      <a href="#math-ai"><span>数学与机器学习</span><small>06</small></a>
       <a href="#engineering"><span>工程与思维课程</span><small>03</small></a>
       <a href="#life"><span>生活与兴趣工具</span><small>03</small></a>
     </div>
@@ -70,9 +70,17 @@ description: 投资研究、数学与机器学习课程、工程实践和生活�
     <section class="project-group" id="math-ai" aria-labelledby="math-ai-title">
       <header class="project-group__header">
         <div><p>02 / Math &amp; Machine Learning</p><h2 id="math-ai-title">数学与机器学习</h2></div>
-        <span>5 个项目</span>
+        <span>6 个项目</span>
       </header>
       <div class="project-grid">
+        <article class="project-card">
+          <a href="/secretary-problem/">
+            <div class="project-card__meta"><span>数学课程</span><span>含互动实验</span></div>
+            <h3>秘书问题与 1/e 法则</h3>
+            <p>从随机排列推导最优停止策略，并计算有限候选人数下的精确解。</p>
+            <span class="project-card__action">开始阅读 <span aria-hidden="true">→</span></span>
+          </a>
+        </article>
         <article class="project-card">
           <a href="/prime-number-theorem/">
             <div class="project-card__meta"><span>数学课程</span><span>含互动实验</span></div>
