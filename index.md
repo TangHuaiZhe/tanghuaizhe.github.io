@@ -19,7 +19,7 @@ description: 投资研究、数学与机器学习课程、工程实践和生活�
         </a>
       </div>
       <dl class="hero__facts" aria-label="站点内容概览">
-        <div><dt>已发布项目</dt><dd>14</dd></div>
+        <div><dt>已发布项目</dt><dd>15</dd></div>
         <div><dt>内容主题</dt><dd>4</dd></div>
         <div><dt>主要形式</dt><dd>研究 · 课程 · 工具</dd></div>
       </dl>
@@ -28,7 +28,7 @@ description: 投资研究、数学与机器学习课程、工程实践和生活�
 
   <nav class="category-nav" aria-label="内容分类">
     <div class="shell category-nav__inner">
-      <a href="#research"><span>投资与数据</span><small>02</small></a>
+      <a href="#research"><span>投资与数据</span><small>03</small></a>
       <a href="#math-ai"><span>数学与机器学习</span><small>06</small></a>
       <a href="#engineering"><span>工程与思维课程</span><small>03</small></a>
       <a href="#life"><span>生活与兴趣工具</span><small>03</small></a>
@@ -45,9 +45,17 @@ description: 投资研究、数学与机器学习课程、工程实践和生活�
     <section class="project-group" id="research" aria-labelledby="research-title">
       <header class="project-group__header">
         <div><p>01 / Research &amp; Data</p><h2 id="research-title">投资与数据</h2></div>
-        <span>2 个项目</span>
+        <span>3 个项目</span>
       </header>
-      <div class="project-grid project-grid--two">
+      <div class="project-grid">
+        <article class="project-card">
+          <a href="/china-japan-deflation/">
+            <div class="project-card__meta"><span>宏观研究</span><span>含互动实验</span></div>
+            <h3>中国与日本的低增长时代：通缩、投资与创业启示</h3>
+            <p>对照日本泡沫破裂后的经历，理解资产负债表衰退、企业增长、存量经济与创业机会。</p>
+            <span class="project-card__action">阅读研究 <span aria-hidden="true">→</span></span>
+          </a>
+        </article>
         <article class="project-card">
           <a href="/linglong-tire-research/">
             <div class="project-card__meta"><span>深度研究</span><span>最新发布</span></div>
