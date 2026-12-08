@@ -19,7 +19,7 @@ description: 投资研究、数学与机器学习课程、工程实践和生活�
         </a>
       </div>
       <dl class="hero__facts" aria-label="站点内容概览">
-        <div><dt>已发布项目</dt><dd>18</dd></div>
+        <div><dt>已发布项目</dt><dd>15</dd></div>
         <div><dt>内容主题</dt><dd>4</dd></div>
         <div><dt>主要形式</dt><dd>研究 · 课程 · 工具</dd></div>
       </dl>
@@ -28,7 +28,7 @@ description: 投资研究、数学与机器学习课程、工程实践和生活�
 
   <nav class="category-nav" aria-label="内容分类">
     <div class="shell category-nav__inner">
-      <a href="#research"><span>投资与数据</span><small>06</small></a>
+      <a href="#research"><span>投资与数据</span><small>03</small></a>
       <a href="#math-ai"><span>数学与机器学习</span><small>06</small></a>
       <a href="#engineering"><span>工程与思维课程</span><small>03</small></a>
       <a href="#life"><span>生活与兴趣工具</span><small>03</small></a>
@@ -45,25 +45,9 @@ description: 投资研究、数学与机器学习课程、工程实践和生活�
     <section class="project-group" id="research" aria-labelledby="research-title">
       <header class="project-group__header">
         <div><p>01 / Research &amp; Data</p><h2 id="research-title">投资与数据</h2></div>
-        <span>6 个项目</span>
+        <span>3 个项目</span>
       </header>
       <div class="project-grid">
-        <article class="project-card">
-          <a href="/deep-equity-research/reports/mindray-medical-300760-20261208.html">
-            <div class="project-card__meta"><span>公司深研</span><span>2026-12-08</span></div>
-            <h3>迈瑞医疗（300760.SZ）深度研究</h3>
-            <p>分析海外装机后的试剂复购与回款、国内集采的量价变化，以及惠泰医疗少数股东权益对估值的影响。</p>
-            <span class="project-card__action">阅读报告 <span aria-hidden="true">→</span></span>
-          </a>
-        </article>
-        <article class="project-card">
-          <a href="/deep-equity-research/reports/bochu-electronic-688188-20261121.html">
-            <div class="project-card__meta"><span>公司深研</span><span>2026-11-21</span></div>
-            <h3>柏楚电子（688188.SH）深度研究</h3>
-            <p>研究激光切割控制系统如何赚钱，以及智能焊接业务对增长、现金流和估值的影响。</p>
-            <span class="project-card__action">阅读报告 <span aria-hidden="true">→</span></span>
-          </a>
-        </article>
         <article class="project-card">
           <a href="/deep-equity-research/">
             <div class="project-card__meta"><span>研究目录</span><span>上市公司</span></div>
@@ -78,14 +62,6 @@ description: 投资研究、数学与机器学习课程、工程实践和生活�
             <h3>中国与日本的低增长时代：通缩、投资与创业启示</h3>
             <p>对照日本泡沫破裂后的经历，理解资产负债表衰退、企业增长、存量经济与创业机会。</p>
             <span class="project-card__action">阅读研究 <span aria-hidden="true">→</span></span>
-          </a>
-        </article>
-        <article class="project-card">
-          <a href="/linglong-tire-research/">
-            <div class="project-card__meta"><span>公司深研</span><span>含压力测试</span></div>
-            <h3>玲珑轮胎（601966.SH）深度研究</h3>
-            <p>从行业周期、海外产能和财务质量出发，推演 2029 年三种估值情景，并提供可交互压力测试。</p>
-            <span class="project-card__action">阅读报告 <span aria-hidden="true">→</span></span>
           </a>
         </article>
         <article class="project-card">
