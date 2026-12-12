@@ -196,7 +196,7 @@ a { color: inherit; }
 
 .category-nav__inner {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, 1fr);
 }
 
 .category-nav a {
@@ -402,7 +402,7 @@ a { color: inherit; }
 
   .hero__facts { max-width: 32rem; }
   .category-nav__inner { grid-template-columns: repeat(2, 1fr); }
-  .category-nav a:nth-child(3) { border-left: 0; }
+  .category-nav a:nth-child(odd) { border-left: 0; }
   .category-nav a:nth-child(n + 3) { border-top: 1px solid var(--line); }
 
   .project-grid,

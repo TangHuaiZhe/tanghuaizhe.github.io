@@ -20,7 +20,7 @@ description: 投资研究、数学与机器学习课程、工程实践和生活�
       </div>
       <dl class="hero__facts" aria-label="站点内容概览">
         <div><dt>已发布项目</dt><dd>16</dd></div>
-        <div><dt>内容主题</dt><dd>4</dd></div>
+        <div><dt>内容主题</dt><dd>5</dd></div>
         <div><dt>主要形式</dt><dd>研究 · 课程 · 工具</dd></div>
       </dl>
     </div>
@@ -30,7 +30,8 @@ description: 投资研究、数学与机器学习课程、工程实践和生活�
     <div class="shell category-nav__inner">
       <a href="#research"><span>投资与数据</span><small>04</small></a>
       <a href="#math-ai"><span>数学与机器学习</span><small>06</small></a>
-      <a href="#engineering"><span>工程与思维课程</span><small>03</small></a>
+      <a href="#engineering"><span>工程课程</span><small>02</small></a>
+      <a href="#thinking"><span>思维与认知</span><small>01</small></a>
       <a href="#life"><span>生活与兴趣工具</span><small>03</small></a>
     </div>
   </nav>
@@ -142,10 +143,10 @@ description: 投资研究、数学与机器学习课程、工程实践和生活�
 
     <section class="project-group" id="engineering" aria-labelledby="engineering-title">
       <header class="project-group__header">
-        <div><p>03 / Engineering &amp; Mental Models</p><h2 id="engineering-title">工程与思维课程</h2></div>
-        <span>3 个项目</span>
+        <div><p>03 / Engineering</p><h2 id="engineering-title">工程课程</h2></div>
+        <span>2 个项目</span>
       </header>
-      <div class="project-grid">
+      <div class="project-grid project-grid--two">
         <article class="project-card">
           <a href="/ai-agent-engineering-course/">
             <div class="project-card__meta"><span>工程课程</span><span>AI Agent</span></div>
@@ -162,6 +163,15 @@ description: 投资研究、数学与机器学习课程、工程实践和生活�
             <span class="project-card__action">查看课程 <span aria-hidden="true">→</span></span>
           </a>
         </article>
+      </div>
+    </section>
+
+    <section class="project-group" id="thinking" aria-labelledby="thinking-title">
+      <header class="project-group__header">
+        <div><p>04 / Mental Models</p><h2 id="thinking-title">思维与认知</h2></div>
+        <span>1 个项目</span>
+      </header>
+      <div class="project-grid">
         <article class="project-card">
           <a href="/mental-models-audit/">
             <div class="project-card__meta"><span>思维课程</span><span>100 讲</span></div>
@@ -175,7 +185,7 @@ description: 投资研究、数学与机器学习课程、工程实践和生活�
 
     <section class="project-group" id="life" aria-labelledby="life-title">
       <header class="project-group__header">
-        <div><p>04 / Life &amp; Interests</p><h2 id="life-title">生活与兴趣工具</h2></div>
+        <div><p>05 / Life &amp; Interests</p><h2 id="life-title">生活与兴趣工具</h2></div>
         <span>3 个项目</span>
       </header>
       <div class="project-grid">
