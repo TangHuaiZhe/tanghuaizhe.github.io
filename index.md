@@ -19,7 +19,7 @@ description: 投资研究、数学与机器学习课程、工程实践和生活�
         </a>
       </div>
       <dl class="hero__facts" aria-label="站点内容概览">
-        <div><dt>已发布项目</dt><dd>15</dd></div>
+        <div><dt>已发布项目</dt><dd>16</dd></div>
         <div><dt>内容主题</dt><dd>4</dd></div>
         <div><dt>主要形式</dt><dd>研究 · 课程 · 工具</dd></div>
       </dl>
@@ -28,7 +28,7 @@ description: 投资研究、数学与机器学习课程、工程实践和生活�
 
   <nav class="category-nav" aria-label="内容分类">
     <div class="shell category-nav__inner">
-      <a href="#research"><span>投资与数据</span><small>03</small></a>
+      <a href="#research"><span>投资与数据</span><small>04</small></a>
       <a href="#math-ai"><span>数学与机器学习</span><small>06</small></a>
       <a href="#engineering"><span>工程与思维课程</span><small>03</small></a>
       <a href="#life"><span>生活与兴趣工具</span><small>03</small></a>
@@ -45,7 +45,7 @@ description: 投资研究、数学与机器学习课程、工程实践和生活�
     <section class="project-group" id="research" aria-labelledby="research-title">
       <header class="project-group__header">
         <div><p>01 / Research &amp; Data</p><h2 id="research-title">投资与数据</h2></div>
-        <span>3 个项目</span>
+        <span>4 个项目</span>
       </header>
       <div class="project-grid">
         <article class="project-card">
@@ -70,6 +70,14 @@ description: 投资研究、数学与机器学习课程、工程实践和生活�
             <h3>QDII 申购额度与费率</h3>
             <p>集中查看场外基金的申购额度、费率和渠道信息，减少跨平台查询成本。</p>
             <span class="project-card__action">打开看板 <span aria-hidden="true">→</span></span>
+          </a>
+        </article>
+        <article class="project-card">
+          <a href="/buffett-ntar/">
+            <div class="project-card__meta"><span>投资概念</span><span>资本回报</span></div>
+            <h3>无杠杆净有形资产收益率</h3>
+            <p>拆解巴菲特识别优质生意的标尺：指标定义、股东信出处、用法边界与适用范围。</p>
+            <span class="project-card__action">阅读笔记 <span aria-hidden="true">→</span></span>
           </a>
         </article>
       </div>
