@@ -18,6 +18,7 @@
   </script>
   <style>
     :root {
+      color-scheme: light dark;
       --ink: #172033;
       --muted: #5d687a;
       --paper: #f7f8fb;
@@ -400,6 +401,68 @@
       font-size: 14px;
     }
 
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --ink: #e7edf7;
+        --muted: #9cafc4;
+        --paper: #0e141d;
+        --card: #161e2b;
+        --line: #2b3747;
+        --blue: #7fb0ff;
+        --blue-soft: #16233a;
+        --violet: #b39bff;
+        --green: #4fca9f;
+        --warm: #f0b357;
+        --shadow: 0 18px 60px rgba(0, 0, 0, .55);
+      }
+
+      .topbar {
+        background: rgba(14, 20, 29, .82);
+        border-bottom-color: rgba(43, 55, 71, .9);
+      }
+
+      .eyebrow {
+        border-color: #2f4266;
+        color: #a9c6ff;
+        background: rgba(255, 255, 255, .06);
+      }
+
+      .hero-formula {
+        border-color: rgba(127, 176, 255, .22);
+        background: rgba(255, 255, 255, .05);
+      }
+
+      section {
+        background: rgba(22, 30, 43, .92);
+        border-color: rgba(43, 55, 71, .9);
+      }
+
+      .mini-card,
+      .equations,
+      .lab,
+      .checklist li { background: #151d2b; }
+
+      .step,
+      .datum { background: #18202f; }
+
+      .step::before { color: #0b111b; }
+
+      .geometry { background: linear-gradient(180deg, #182131, #131b28); }
+
+      .formula { background: #0b111b; }
+
+      .answer {
+        border-color: rgba(79, 202, 159, .32);
+        background: rgba(79, 202, 159, .10);
+        color: #8fe3c3;
+      }
+
+      .warning {
+        border-color: rgba(240, 179, 87, .28);
+        background: rgba(240, 179, 87, .09);
+      }
+    }
+
     @media (max-width: 760px) {
       nav { display: none; }
       .hero { padding: 70px 0 48px; }
@@ -474,25 +537,25 @@
             <svg viewBox="0 0 520 390" role="img">
               <defs>
                 <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-                  <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#dce3ee" stroke-width="1"/>
+                  <path d="M 40 0 L 0 0 0 40" fill="none" style="stroke:var(--line)" stroke-width="1"/>
                 </pattern>
                 <marker id="arrow-blue" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
-                  <path d="M0,0 L8,4 L0,8 z" fill="#2563eb"/>
+                  <path d="M0,0 L8,4 L0,8 z" style="fill:var(--blue)"/>
                 </marker>
                 <marker id="arrow-violet" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
-                  <path d="M0,0 L8,4 L0,8 z" fill="#7c3aed"/>
+                  <path d="M0,0 L8,4 L0,8 z" style="fill:var(--violet)"/>
                 </marker>
               </defs>
               <rect width="520" height="390" fill="url(#grid)"/>
-              <circle cx="100" cy="320" r="92" fill="none" stroke="#0f8a67" stroke-width="3"/>
-              <circle cx="100" cy="320" r="150" fill="none" stroke="#0f8a67" stroke-width="2" opacity=".45"/>
-              <line x1="42" y1="140" x2="385" y2="370" stroke="#7c3aed" stroke-width="5" stroke-linecap="round"/>
-              <circle cx="177" cy="269" r="8" fill="#172033"/>
-              <line x1="177" y1="269" x2="244" y2="224" stroke="#2563eb" stroke-width="4" marker-end="url(#arrow-blue)"/>
-              <line x1="177" y1="269" x2="231" y2="233" stroke="#7c3aed" stroke-width="4" marker-end="url(#arrow-violet)" opacity=".72"/>
-              <text x="251" y="218" font-size="20" font-family="serif" fill="#2563eb">∇f</text>
-              <text x="238" y="257" font-size="20" font-family="serif" fill="#7c3aed">λ∇g</text>
-              <text x="195" y="301" font-size="15" fill="#172033">相切点</text>
+              <circle cx="100" cy="320" r="92" fill="none" style="stroke:var(--green)" stroke-width="3"/>
+              <circle cx="100" cy="320" r="150" fill="none" style="stroke:var(--green)" stroke-width="2" opacity=".45"/>
+              <line x1="42" y1="140" x2="385" y2="370" style="stroke:var(--violet)" stroke-width="5" stroke-linecap="round"/>
+              <circle cx="177" cy="269" r="8" style="fill:var(--ink)"/>
+              <line x1="177" y1="269" x2="244" y2="224" style="stroke:var(--blue)" stroke-width="4" marker-end="url(#arrow-blue)"/>
+              <line x1="177" y1="269" x2="231" y2="233" style="stroke:var(--violet)" stroke-width="4" marker-end="url(#arrow-violet)" opacity=".72"/>
+              <text x="251" y="218" font-size="20" font-family="serif" style="fill:var(--blue)">∇f</text>
+              <text x="238" y="257" font-size="20" font-family="serif" style="fill:var(--violet)">λ∇g</text>
+              <text x="195" y="301" font-size="15" style="fill:var(--ink)">相切点</text>
             </svg>
             <div class="legend">
               <span class="green">f 的等高线</span>
