@@ -1,0 +1,91 @@
+/* Dark scheme overrides for the Cayman-based pages (default layout). */
+@media (prefers-color-scheme: dark) {
+  html { color-scheme: dark; }
+
+  body {
+    color: #c7d2d8;
+    background-color: #0f1417;
+  }
+
+  a { color: #83c6ff; }
+
+  .page-header {
+    color: #eef4f6;
+    background-color: #0d2431;
+    background-image: linear-gradient(120deg, #0d2431, #11402f);
+    border-bottom: 1px solid #1d2a30;
+  }
+
+  .project-name,
+  .project-tagline { color: #eef4f6; }
+
+  .project-tagline { opacity: .78; }
+
+  .btn {
+    color: rgba(238, 244, 246, .82);
+    background-color: rgba(255, 255, 255, .06);
+    border-color: rgba(255, 255, 255, .2);
+  }
+
+  .btn:hover {
+    color: #fff;
+    background-color: rgba(255, 255, 255, .13);
+    border-color: rgba(255, 255, 255, .34);
+  }
+
+  .main-content code {
+    background-color: rgba(255, 255, 255, .07);
+    color: #a9d8c8;
+  }
+
+  .main-content pre {
+    background-color: #121a20;
+    border-color: #26333c;
+  }
+
+  .main-content pre code {
+    color: #ccd9df;
+    background-color: transparent;
+  }
+
+  .main-content blockquote {
+    color: #94a3ab;
+    border-left-color: #26333c;
+  }
+
+  .main-content table th,
+  .main-content table td { border-color: #26333c; }
+
+  .main-content table th {
+    color: #dce7eb;
+    background-color: #161f26;
+  }
+
+  .main-content table tr:nth-child(2n) { background-color: #131c22; }
+
+  .main-content hr { background-color: #1b252b; }
+
+  .main-content h1,
+  .main-content h2,
+  .main-content h3,
+  .main-content h4,
+  .main-content h5,
+  .main-content h6 { color: #55c495; }
+
+  .main-content kbd {
+    color: #cdd8de;
+    background-color: #1a232a;
+    border-color: #33414b;
+    border-bottom-color: #46545f;
+    box-shadow: inset 0 -1px 0 #46545f;
+  }
+
+  .site-footer {
+    color: #84939b;
+    border-top-color: #1b252b;
+  }
+
+  .site-footer a { color: #9fb3bd; }
+
+  .site-footer-credits { color: #84939b; }
+}
