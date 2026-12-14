@@ -1,3 +1,21 @@
+:root {
+  --rank-observed: #ede9fe;
+  --rank-selected: #dbeafe;
+  --rank-selected-ink: #1e40af;
+  --btn-bg: #fff;
+  --btn-line: #b8c9ea;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --rank-observed: #251f45;
+    --rank-selected: #16294a;
+    --rank-selected-ink: #c9dcff;
+    --btn-bg: #1b2433;
+    --btn-line: #33445f;
+  }
+}
+
 .ranks th,
 .ranks td {
   text-align: center;
@@ -5,12 +23,12 @@
 }
 
 .observed {
-  background: #ede9fe;
+  background: var(--rank-observed);
 }
 
 .selected {
-  background: #dbeafe;
-  color: #1e40af;
+  background: var(--rank-selected);
+  color: var(--rank-selected-ink);
   font-weight: 700;
 }
 
@@ -18,9 +36,9 @@
   padding: .4rem .65rem;
   font: inherit;
   font-size: .9rem;
-  color: #1e40af;
-  background: white;
-  border: 1px solid #b8c9ea;
+  color: var(--rank-selected-ink);
+  background: var(--btn-bg);
+  border: 1px solid var(--btn-line);
   border-radius: .4rem;
   cursor: pointer;
 }
