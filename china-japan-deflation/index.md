@@ -8,7 +8,7 @@ description: 比较中国房地产调整与日本泡沫破裂后的经济机制�
 
 # 中国与日本的低增长时代：通缩、投资与创业启示
 
-<style>.sim{border:1px solid #8994a3;border-radius:12px;padding:1.25rem;margin:1.5rem 0}.sim label{display:block;margin:.8rem 0}.sim input{display:block;width:100%;accent-color:#3970a0}.sim output{float:right;font-variant-numeric:tabular-nums}.sim p{font-weight:600}.sim #bars{display:flex;align-items:flex-end;gap:8px;height:155px}.sim .bar{flex:1;text-align:center;font-size:.75rem}.sim .bar i{display:block;background:#517c9f;border-radius:4px 4px 0 0;min-height:2px;margin-bottom:4px}.main-content table{display:block;overflow-x:auto}@media print{.sim input{display:none}.sim{break-inside:avoid}}</style>
+<style>.sim{border:1px solid #8994a3;border-radius:12px;padding:1.25rem;margin:1.5rem 0}.sim label{display:block;margin:.8rem 0}.sim input{display:block;width:100%;accent-color:#3970a0}.sim output{float:right;font-variant-numeric:tabular-nums}.sim p{font-weight:600}.sim #bars{display:flex;align-items:flex-end;gap:8px;height:155px}.sim .bar{flex:1;text-align:center;font-size:.75rem}.sim .bar i{display:block;background:#517c9f;border-radius:4px 4px 0 0;min-height:2px;margin-bottom:4px}.main-content table{display:block;overflow-x:auto}@media print{.sim input{display:none}.sim{break-inside:avoid}}@media (prefers-color-scheme:dark){.sim{border-color:#2b3742}.sim .bar i{background:#4d7d9e}.sim input{accent-color:#7fb0ff}}</style>
 
 > 研究日期：2026-12-08。本文以中国2021年以来房地产调整与日本1990年泡沫破裂后的经历作机制比较，不是对中国未来路径的确定性预测。投资部分仅作研究框架，不构成买卖建议。
 
