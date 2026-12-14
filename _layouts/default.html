@@ -5,8 +5,11 @@
 
 {% seo %}
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#157878">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#157878" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0d2431" media="(prefers-color-scheme: dark)">
     <link rel="stylesheet" href="{{ '/assets/css/style.css?v=' | append: site.github.build_revision | relative_url }}">
+    <link rel="stylesheet" href="{{ '/assets/css/cayman-dark.css?v=' | append: site.github.build_revision | relative_url }}">
     <script type="text/javascript">
       (function(c,l,a,r,i,t,y){
         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
