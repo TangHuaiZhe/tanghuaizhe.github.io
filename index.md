@@ -19,7 +19,7 @@ description: 投资研究、数学与机器学习课程、工程实践和生活�
         </a>
       </div>
       <dl class="hero__facts" aria-label="站点内容概览">
-        <div><dt>已发布项目</dt><dd>16</dd></div>
+        <div><dt>已发布项目</dt><dd>17</dd></div>
         <div><dt>内容主题</dt><dd>5</dd></div>
         <div><dt>主要形式</dt><dd>研究 · 课程 · 工具</dd></div>
       </dl>
@@ -28,7 +28,7 @@ description: 投资研究、数学与机器学习课程、工程实践和生活�
 
   <nav class="category-nav" aria-label="内容分类">
     <div class="shell category-nav__inner">
-      <a href="#research"><span>投资与数据</span><small>04</small></a>
+      <a href="#research"><span>投资与数据</span><small>05</small></a>
       <a href="#math-ai"><span>数学与机器学习</span><small>06</small></a>
       <a href="#engineering"><span>工程课程</span><small>02</small></a>
       <a href="#thinking"><span>思维与认知</span><small>01</small></a>
@@ -46,9 +46,17 @@ description: 投资研究、数学与机器学习课程、工程实践和生活�
     <section class="project-group" id="research" aria-labelledby="research-title">
       <header class="project-group__header">
         <div><p>01 / Research &amp; Data</p><h2 id="research-title">投资与数据</h2></div>
-        <span>4 个项目</span>
+        <span>5 个项目</span>
       </header>
       <div class="project-grid">
+        <article class="project-card">
+          <a href="/consumption-tax-reform/">
+            <div class="project-card__meta"><span>税制研究</span><span>行业影响</span></div>
+            <h3>消费税改革：从工厂门口挪到收银台</h3>
+            <p>拆解 2027 年五品目征收环节后移的传导路径，以及汽车、白酒、啤酒、珠宝、电池的具体得失。</p>
+            <span class="project-card__action">阅读研究 <span aria-hidden="true">→</span></span>
+          </a>
+        </article>
         <article class="project-card">
           <a href="/deep-equity-research/">
             <div class="project-card__meta"><span>研究目录</span><span>上市公司</span></div>

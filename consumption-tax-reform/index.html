@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>消费税改革：从工厂门口挪到收银台</title>
+<meta name="description" content="2026 年 12 月 14 日消费税改革落地：小汽车等五个品目 2027 年起改在零售环节征收。拆解税基、纳税人、税源三条传导路径，以及对汽车、白酒、啤酒、珠宝、地板、电池等行业的具体影响与公司例子。">
+<meta property="og:title" content="消费税改革：从工厂门口挪到收银台">
+<meta property="og:description" content="税负总量几乎不变，变的是现金流、税基和城市之间的财力分配。">
+<meta property="og:type" content="article">
+<style>
+:root{color-scheme:light dark;--bg:#f7f8fa;--paper:#fff;--text:#17212b;--muted:#5c6b78;--line:#dce3e9;--accent:#23577b;--soft:#edf3f7;--pos:#216b53;--posbg:#eef7f2;--neg:#a33838;--negbg:#fbf0f0;--warn:#8a6100;--warnbg:#fdf6e7}
+@media(prefers-color-scheme:dark){:root{--bg:#111820;--paper:#18232e;--text:#e3ebf3;--muted:#a8b7c4;--line:#364552;--accent:#99c8ec;--soft:#223544;--pos:#82d6b3;--posbg:#1b3129;--neg:#f1a1a1;--negbg:#342226;--warn:#e6c079;--warnbg:#332c1d}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.78 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:1020px;margin:0 auto;padding:0 22px 90px}
+a{color:var(--accent);text-underline-offset:3px;overflow-wrap:anywhere}
+header.top{padding:38px 0 26px;border-bottom:1px solid var(--line)}
+.eyebrow{font-size:.8rem;letter-spacing:.14em;color:var(--muted);font-weight:700;text-transform:uppercase}
+h1{font-size:clamp(1.95rem,5.2vw,3rem);line-height:1.16;letter-spacing:-.03em;margin:14px 0 14px;font-weight:800}
+h2{margin:3rem 0 1rem;line-height:1.35;font-size:1.52rem;font-weight:750;letter-spacing:-.01em}
+h3{font-size:1.1rem;margin:1.9rem 0 .55rem;font-weight:700}
+p{margin:.72rem 0 1rem}
+small,.muted{color:var(--muted)}
+.lead{font-size:1.16rem;max-width:800px;line-height:1.62}
+.meta{font-size:.88rem;color:var(--muted);margin-top:18px}
+.callout{border-left:4px solid var(--accent);background:var(--soft);padding:17px 21px;margin:22px 0;border-radius:0 10px 10px 0}
+.callout p:last-child{margin-bottom:0}
+nav.toc{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);margin:0 -22px 30px;padding:10px 22px;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.9rem}
+nav.toc a{text-decoration:none;color:var(--muted)}
+nav.toc a:hover{color:var(--accent)}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:26px 0 8px}
+.stat{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:15px 15px 13px}
+.stat span.lbl{display:block;font-size:.78rem;color:var(--muted);line-height:1.4}
+.stat strong{display:block;font-size:1.42rem;line-height:1.25;margin:7px 0 3px;letter-spacing:-.02em}
+.stat span.sub{display:block;font-size:.76rem;color:var(--muted);line-height:1.35}
+.flow{display:grid;grid-template-columns:1fr auto 1fr;align-items:stretch;gap:12px;margin:26px 0}
+.node{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px}
+.node span.t{display:block;font-size:.76rem;letter-spacing:.1em;color:var(--muted);font-weight:700}
+.node strong{display:block;font-size:1.06rem;margin:6px 0 4px}
+.node span.d{display:block;font-size:.86rem;color:var(--muted);line-height:1.55}
+.arrow{display:flex;align-items:center;font-size:1.5rem;color:var(--accent);font-weight:700}
+.mech{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}
+.mech div{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px}
+.mech span.k{display:block;font-size:.76rem;letter-spacing:.1em;color:var(--muted);font-weight:700}
+.mech strong{display:block;font-size:1rem;margin:6px 0 6px}
+.mech span.v{display:block;font-size:.88rem;color:var(--muted);line-height:1.6}
+.scroll{overflow-x:auto;margin:18px 0;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:.92rem;background:var(--paper);border-radius:10px;overflow:hidden}
+th,td{padding:11px 13px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;line-height:1.55}
+th{background:var(--soft);font-size:.8rem;letter-spacing:.02em;font-weight:700;white-space:nowrap}
+tbody tr:last-child td{border-bottom:none}
+td.num,th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.up{color:var(--neg);font-weight:700}
+.down{color:var(--pos);font-weight:700}
+.flat{color:var(--muted);font-weight:700}
+ul,ol{margin:.6rem 0 1rem;padding-left:1.3rem}
+li{margin:.4rem 0}
+ul.clean{list-style:none;padding:0;display:grid;gap:10px}
+ul.clean li{position:relative;padding:14px 16px 14px 46px;border:1px solid var(--line);border-radius:12px;background:var(--paper);margin:0;font-size:.95rem;line-height:1.65}
+ul.clean li::before{position:absolute;left:16px;top:13px;font-weight:900}
+ul.good li::before{content:"+";color:var(--pos)}
+ul.bad li::before{content:"−";color:var(--neg)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+.panel{border-radius:12px;padding:16px 18px;border:1px solid var(--line)}
+.panel.good{background:var(--posbg);border-color:color-mix(in srgb,var(--pos) 25%,var(--line))}
+.panel.bad{background:var(--negbg);border-color:color-mix(in srgb,var(--neg) 25%,var(--line))}
+.panel h4{margin:0 0 8px;font-size:.95rem;letter-spacing:.02em}
+.panel.good h4{color:var(--pos)}
+.panel.bad h4{color:var(--neg)}
+.panel ul{margin:0;padding-left:1.1rem;font-size:.9rem;line-height:1.65}
+.timeline{list-style:none;padding:0;margin:22px 0;border-left:2px solid var(--line);margin-left:8px}
+.timeline li{position:relative;padding:0 0 20px 22px;font-size:.94rem}
+.timeline li::before{content:"";position:absolute;left:-7px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--paper);border:2px solid var(--accent)}
+.timeline li.done::before{background:var(--accent)}
+.timeline b{display:block;font-size:.84rem;letter-spacing:.04em;color:var(--accent);font-weight:700}
+.timeline span.d{display:block;color:var(--muted);font-size:.88rem;margin-top:2px}
+.note{background:var(--warnbg);border:1px solid color-mix(in srgb,var(--warn) 30%,var(--line));border-radius:10px;padding:13px 16px;font-size:.88rem;line-height:1.65;margin:16px 0}
+.note b{color:var(--warn)}
+footer{border-top:1px solid var(--line);margin-top:46px;padding-top:22px;font-size:.86rem;color:var(--muted)}
+ol.src{font-size:.86rem;line-height:1.7;padding-left:1.3rem}
+ol.src li{margin:.35rem 0}
+.back{display:inline-block;margin-bottom:22px;font-size:.9rem;text-decoration:none}
+@media(max-width:820px){.stats{grid-template-columns:repeat(2,1fr)}.mech{grid-template-columns:1fr}.two{grid-template-columns:1fr}.flow{grid-template-columns:1fr;gap:8px}.arrow{justify-content:center;transform:rotate(90deg);height:26px}}
+@media(max-width:560px){main{padding:0 16px 70px}nav.toc{margin:0 -16px 24px;padding:9px 16px;gap:6px 14px;font-size:.84rem}th,td{padding:9px 10px;font-size:.86rem}h2{font-size:1.32rem;margin-top:2.4rem}}
+@media print{body{background:#fff;color:#111}nav.toc{display:none}.stat,.node,.panel,ul.clean li{break-inside:avoid}h2{break-after:avoid}}
+</style>
+</head>
+<body><main>
+
+<a class="back" href="/">← 返回已发布页面</a>
+
+<header class="top">
+  <p class="eyebrow">Tax Policy · 消费税改革</p>
+  <h1>从工厂门口<br>挪到收银台</h1>
+  <p class="lead">2026 年 12 月 14 日，消费税改革落下第一只靴子：小汽车、摩托车、游艇、贵重首饰和珠宝玉石、烟花爆竹五个品目，2027 年起改在零售环节征收。税负总量几乎没变，真正被重新分配的是现金流、税基，以及城市之间的财力。</p>
+  <p class="meta">整理：2026-12-15 · 依据财政部、税务总局公告与券商公开测算 · 内容为制度梳理，不构成任何投资建议</p>
+</header>
+
+<nav class="toc" aria-label="章节">
+  <a href="#what">改了什么</a>
+  <a href="#why">为什么是这五个</a>
+  <a href="#mech">三条传导路径</a>
+  <a href="#auto">汽车</a>
+  <a href="#baijiu">白酒</a>
+  <a href="#beer">啤酒</a>
+  <a href="#others">其他品目</a>
+  <a href="#geo">财政地理</a>
+  <a href="#watch">时间表与观察点</a>
+  <a href="#sources">资料来源</a>
+</nav>
+
+<div class="callout">
+  <p><b>一句话结论：</b>这不是一次加税或减税，而是一次<b>征税位置的整体平移</b>。税率基本不动，但计税依据从「出厂价」换成「零售价」，纳税人从「厂家」换成「经销商」，税源从「生产地」换成「消费地」。三个变化叠加，决定了谁会受益、谁会受损。</p>
+</div>
+
+<div class="stats" aria-label="关键数字">
+  <div class="stat"><span class="lbl">首批后移品目</span><strong>5 个</strong><span class="sub">汽车 摩托车 游艇 珠宝 烟花</span></div>
+  <div class="stat"><span class="lbl">实施时点</span><strong>2027.1.1</strong><span class="sub">珠宝过渡期至 3 月 1 日</span></div>
+  <div class="stat"><span class="lbl">占消费税收入</span><strong>&lt; 10%</strong><span class="sub">先动小口子，不动大盘</span></div>
+  <div class="stat"><span class="lbl">消费税年收入</span><strong>约 1.7 万亿</strong><span class="sub">全国第四大税种</span></div>
+  <div class="stat"><span class="lbl">下划地方金额</span><strong>暂为 0</strong><span class="sub">改革初期收入仍归中央</span></div>
+</div>
+
+<section id="what">
+<h2>01 · 这次到底改了什么</h2>
+<p>公告把五个品目的征税环节整体往后挪了一格：四个挪到零售，烟花拆成生产和批发两道。同时顺手修了几处税目和税率——有升有降，但幅度都不大。</p>
+
+<div class="scroll">
+<table>
+<thead><tr><th>品目</th><th>原征收环节</th><th>新征收环节</th><th>税率变化</th><th class="num">产业链税负方向</th></tr></thead>
+<tbody>
+<tr><td><span>小汽车</span></td><td><span>生产（进口）</span></td><td><span>零售（新车首次注册）</span></td><td><span>税率档位不变</span></td><td class="num"><span class="flat">基本持平，结构分化</span></td></tr>
+<tr><td><span>摩托车</span></td><td><span>生产（进口）</span></td><td><span>零售</span></td><td><span>不变</span></td><td class="num"><span class="flat">基本持平</span></td></tr>
+<tr><td><span>游艇</span></td><td><span>生产（进口）</span></td><td><span>零售</span></td><td><span>10% 单一档 → 5–24 米 10%、24 米及以上 15%；范围扩至艇身超 5 米各类游艇</span></td><td class="num"><span class="up">上升</span></td></tr>
+<tr><td><span>其他贵重首饰和珠宝玉石</span></td><td><span>生产（进口）</span></td><td><span>零售</span></td><td><span>由 10% 降为 5%；金银、铂金、钻石饰品仍为 5%</span></td><td class="num"><span class="down">下降</span></td></tr>
+<tr><td><span>烟花爆竹</span></td><td><span>生产</span></td><td><span>生产 + 批发双环节</span></td><td><span>生产 15% → 生产 10% + 批发 5%</span></td><td class="num"><span class="flat">合计仍 15%</span></td></tr>
+</tbody>
+</table>
+</div>
+
+<p>另外三处容易被忽略的调整，对具体公司的影响并不比主线小：</p>
+<ul>
+  <li><b>取消木制一次性筷子、实木复合地板、实木指接地板的消费税</b>，只保留对独板（块）实木地板征税——这是实打实的减税，直接落在中高端地板企业的成本表上。</li>
+  <li><b>游艇征税范围从「8–90 米非营利性游艇」扩大到「艇身超过 5 米的各类游艇」</b>，小型休闲艇从免税变成纳税。</li>
+  <li><b>合成刚玉、合成宝石、玻璃仿制品等人工宝石不再按奢侈品征消费税</b>，人造宝石饰品从税目里退出。</li>
+</ul>
+
+<div class="note">
+  <b>要点：</b>公告同时明确「改革初期暂不调整消费税收入归属，仍为中央收入」，等稳定运行、各地形成稳定税源数据后，再研究下划地方的具体安排。所以 2027 年地方财政不会立刻多出一块钱，变的是<b>税源统计口径</b>——这决定了后面很多地方行为的走向。
+</div>
+</section>
+
+<section id="why">
+<h2>02 · 为什么先动这五个</h2>
+<p>官方给的理由很直白：<b>征管可控、收入规模适中</b>。消费税共 15 个品目，烟、成品油、酒这三个「大户」收入规模太大，零售环节监管也不够成熟，动了会明显冲击央地财力格局，所以都留在原地。</p>
+
+<div class="scroll">
+<table>
+<thead><tr><th>选择标准</th><th>小汽车为什么符合</th><th>白酒为什么不符合</th></tr></thead>
+<tbody>
+<tr><td><span>征管抓手</span></td><td><span>机动车强制注册登记，上牌环节天然形成征税节点，发票链条完整</span></td><td><span>渠道层级多、终端规模庞大、现金与无票交易普遍</span></td></tr>
+<tr><td><span>计税价格</span></td><td><span>零售成交价可核验，厂家指导价、开票价格可交叉比对</span></td><td><span>价格倒挂普遍，零售价低于出厂价，税基波动剧烈</span></td></tr>
+<tr><td><span>收入体量</span></td><td><span>占比可控，后移不会撼动中央财力</span></td><td><span>酒类消费税体量大，且高度集中于少数产区</span></td></tr>
+</tbody>
+</table>
+</div>
+
+<p>这套「成熟一批、推进一批」的节奏，在此前电池消费税上已经演示过一遍：2026 年 9 月起锂电池先按 2% 征，一年后再提到 4%；光伏电池 2027 年 4 月起 2%，2028 年 4 月起 4%。<b>先给缓冲期，再恢复税收中性</b>，是这一轮税制调整的统一手法。</p>
+</section>
+
+<section id="mech">
+<h2>03 · 三条传导路径，看懂所有行业</h2>
+
+<div class="flow">
+  <div class="node"><span class="t">BEFORE · 2026 年及以前</span><strong>工厂出厂即缴税</strong><span class="d">按出厂价 × 税率计征，厂家垫付，税收和附加税费留在生产地</span></div>
+  <div class="arrow" aria-hidden="true">→</div>
+  <div class="node"><span class="t">AFTER · 2027 年起</span><strong>卖到消费者才缴税</strong><span class="d">按零售价 × 税率计征，经销商缴纳，税收和附加税费留在消费地</span></div>
+</div>
+
+<div class="mech">
+  <div><span class="k">通道一 · 税基</span><strong>出厂价 → 零售价</strong><span class="v">出厂到零售之间的加价全部进入计税依据。加价率高、终端坚挺的品类税负上升；打折甩卖、价格倒挂的品类税基反而缩小。</span></div>
+  <div><span class="k">通道二 · 纳税人</span><strong>厂家 → 经销商</strong><span class="v">厂家不再垫付税款，营运资金提前释放；经销商接过纳税义务，要单独核算、垫资、承担合规成本。资金占用整体从上游搬到下游。</span></div>
+  <div><span class="k">通道三 · 税源</span><strong>生产地 → 消费地</strong><span class="v">消费税是城建税、教育费附加的计税依据，跟着一起走。汽车城、酒城的税源会流向消费大省。</span></div>
+</div>
+
+<p>再叠加一层会计效应：消费税是价内税，过去含在厂家的出厂价里。后移之后，厂家出厂价理论上要去掉这部分税，于是<b>营业收入下降、毛利率和净利率同步跳升</b>。这是口径变化，不是盈利能力改善，做同比和 PS 估值时必须单独处理。</p>
+</section>
+
+<section id="auto">
+<h2>04 · 汽车：现金流松绑，税基温和加压</h2>
+
+<h3>真正的利好是资金，不是税率</h3>
+<p>过去一辆车下线就要缴消费税，钱要等库存周转、批发、零售整个链条走完才回来。后移到上牌环节，相当于给全行业释放一笔无息营运资金。乘联分会崔东树的说法是「把资金流从生产端释放出来」，释放出来的钱可以投研发和产品迭代。</p>
+<p>受益最明显的是<b>燃油车占比高、渠道库存周期长</b>的车企。纯电动乘用车本来就不在消费税征税范围，后移与它无关；插混和增程按排量落在低档（多为 1.5T 对应 3%），敏感度也低。所以在同一轮改革里，长城汽车、长安汽车、吉利汽车这类燃油基盘厚的企业，感受到的现金改善要比比亚迪明显。</p>
+
+<h3>税基确实变大了，但幅度有限</h3>
+<p>按央视给出的算例：出厂价 15 万、零售价 17.7 万、税率 5%，每台多缴约 1350 元。中信证券的测算是小汽车计税价格每变动 5%，全年税收变动约 30 亿元——对一个万亿级税种来说，这个弹性很小。</p>
+<p>真正拉开差距的是<b>出厂价与零售价之间的价差</b>：</p>
+<ul>
+  <li><b>加价或高溢价车型</b>：终端价格坚挺、经销商几乎不打折的车型，税基抬升最完整，压力最大。</li>
+  <li><b>进口车</b>：变化最剧烈。过去按「关税完税价格 + 关税」组成计税价格，现在按零售价计征，中间隔着一道关税、一道进口环节税和经销商利润，税基可能接近翻倍。纯进口的保时捷、雷克萨斯、奔驰 G 这类车型受冲击是结构性的；华晨宝马、北京奔驰这类国产化车型几乎不受影响。</li>
+  <li><b>价格战中的主流车型</b>：终端折扣大，成交价甚至低于厂家指导价，税基可能不升反降。</li>
+</ul>
+
+<h3>被忽略的两端：经销商接盘，二手车松绑</h3>
+<div class="two">
+  <div class="panel bad">
+    <h4>经销商：从代收方变成纳税人</h4>
+    <ul>
+      <li>要单独核算应税销售额，精品、装潢、服务费全部计入计税依据</li>
+      <li>以前靠装潢拆分车价的操作空间被堵死</li>
+      <li>强势品牌可以把成本往厂家压，弱势品牌只能自己扛现金流</li>
+      <li>豪华与进口车为主的经销商，同时承受税基扩大和垫资两重压力</li>
+    </ul>
+  </div>
+  <div class="panel good">
+    <h4>二手车：明确不征</h4>
+    <ul>
+      <li>公告明确二手小汽车不征收消费税</li>
+      <li>「新车转二手」的税制套利空间被清理</li>
+      <li>规范化车商的相对优势上升</li>
+      <li>二手车金融、检测、流通环节的制度不确定性下降</li>
+    </ul>
+  </div>
+</div>
+
+<p>摩托车是同一逻辑的小号版本：税率不变，但征税节点挂在注册登记上。<b>不上牌、不开发票的低价杂牌模式会被卡住</b>，春风动力、钱江摩托这类品牌厂商的相对位置改善。</p>
+</section>
+
+<section id="baijiu">
+<h2>05 · 白酒：这次没进门，但弹性最大</h2>
+<p>白酒没进首批名单，原因不是不重要，而是太重要：收入体量大、渠道层级多、价格倒挂普遍，计税依据不稳定。但它是<b>最值得提前推演</b>的品类——一旦后移，行业内部的再分配会非常剧烈。</p>
+
+<h3>决定损益的是渠道加价率，不是税率</h3>
+<p>白酒现行税率是 20% 从价加 0.5 元/500 毫升从量，在生产环节征收。如果挪到批发或零售，计税价格会从出厂价换成渠道价。不同渠道形态，结论完全相反：</p>
+
+<div class="scroll">
+<table>
+<thead><tr><th>渠道形态</th><th>典型产品</th><th>渠道加价幅度</th><th class="num">后移后税负变化（Δ税负 / 出厂价）</th></tr></thead>
+<tbody>
+<tr><td><span>顺价、高加价</span></td><td><span>飞天茅台</span></td><td><span>出厂 1169 元，开票 1499 元，散瓶市场价 2500 元以上</span></td><td class="num"><span class="up">大幅上升</span></td></tr>
+<tr><td><span>顺价、温和加价</span></td><td><span>玻汾、牛栏山等光瓶酒</span></td><td><span>约 10%</span></td><td class="num"><span class="up">约 +1%</span></td></tr>
+<tr><td><span>价格倒挂</span></td><td><span>多数上市酒企的主力大单品</span></td><td><span>零售价低于出厂价 5%–20%</span></td><td class="num"><span class="down">约 −2% ~ −1%，实际减税</span></td></tr>
+<tr><td><span>裸价包销</span></td><td><span>中小酒厂</span></td><td><span>+30% ~ +200%</span></td><td class="num"><span class="up">+4% ~ +24%</span></td></tr>
+</tbody>
+</table>
+</div>
+
+<p>这份测算的含义很反直觉：<b>如果白酒真的后移，受损最重的不是差酒，而是最好的酒。</b>茅台是税基膨胀最彻底的一个——有学术模拟显示，零售口径下其税负增幅可达 130%，而汾酒约 33%。茅台品牌力强，能把约 85% 的增量税负转嫁给消费者，但这同时意味着终端价格要再上一个台阶。反过来，五粮液、泸州老窖这类长期倒挂的产品，按零售价算税基反而更小，是实打实的减税。</p>
+
+<div class="note">
+  <b>政策大概率不会让税负真的翻倍。</b>珠宝已经示范了手法：税率从 10% 砍到 5%，用降率换税基，让全链条税负基本持平。白酒若后移，从价税率下调几乎是必然，但从量那 0.5 元/500 毫升很可能保留——那部分对低端酒才是重击。
+</div>
+
+<h3>已经发生的事，比预期更值得看</h3>
+<p>2026 年税务总局优化了白酒消费税纳税申报表、统一计税价格填报规则。这是典型的「先把征管地基打好」：靠关联销售公司调节出厂价、压低税基的做法空间收窄。<b>规范经营的头部相对受益，依赖关联交易调节价格的中小酒企税负上升。</b>这不等于确定了后移名单，但方向很清楚。</p>
+<p>还有一条被忽略的渠道效应：如果后移落地，经销商成为纳税人，需要一般纳税人资格、规范开票、垫付税款，大量夫妻店和小批发商会退出，渠道会向连锁流通商集中。</p>
+</section>
+
+<section id="beer">
+<h2>06 · 啤酒：从量税，反而最抗改革</h2>
+<p>啤酒是唯一按数量征税的酒类：每吨出厂价（含包装物及押金、不含增值税）3000 元及以上为甲类，250 元/吨；低于 3000 元为乙类，220 元/吨。<b>税额与价格脱钩，所以征收环节后移对啤酒税负几乎没有影响</b>，它是 15 个品目里最不受这轮改革冲击的品类。</p>
+<p>这带来一个被低估的结构性优势：啤酒的高端化不会被消费税的边际税率吃掉。吨价从 3000 提到 5000，消费税还是 250 元/吨，税率反而在下降。这是啤酒相对白酒的制度性红利。</p>
+
+<h3>但啤酒今年已经经历过一次实质加税</h3>
+<p>税务总局 2026 年第 8 号公告，自 2026 年 4 月 1 日起，啤酒按「生产企业出厂价」与「关联销售单位对外销售价」<b>孰高</b>确定单位税额。官方举例很直白：出厂价 3294 元/吨、关联公司对外卖 2656 元/吨，就按 3294 元算，适用甲类 250 元/吨。</p>
+<p>这条规则的靶子很明确——通过关联销售公司压低出厂价、把甲类做成乙类的避税安排。单吨最多多 30 元，对吨净利只有几十元的啤酒厂是有感觉的；更重要的是<b>定价体系和关联交易被穿透</b>。青岛啤酒、华润啤酒、燕京啤酒、珠江啤酒都有区域销售子公司体系，谁的出厂价与终端价差越大，谁的调整压力越大；已经整体进入甲类的华润、青啤影响最小。</p>
+</section>
+
+<section id="others">
+<h2>07 · 其他品目：有真减税，也有真加税</h2>
+
+<div class="scroll">
+<table>
+<thead><tr><th>品目</th><th>关键变化</th><th>方向</th><th>典型公司 / 观察点</th></tr></thead>
+<tbody>
+<tr>
+  <td><span>其他贵重首饰和珠宝玉石</span></td>
+  <td><span>10% → 5%，并移到零售环节；人工宝石不再征税</span></td>
+  <td><span class="down">减税</span></td>
+  <td><span>镶嵌、彩宝、翡翠占比高的零售商受益更明显；黄金为主的品牌受惠有限，因为金银首饰本来就在零售按 5% 征收；钻石饰品税率未变</span></td>
+</tr>
+<tr>
+  <td><span>实木地板</span></td>
+  <td><span>取消实木复合地板、实木指接地板消费税，只留独板（块）实木</span></td>
+  <td><span class="down">减税</span></td>
+  <td><span>取消的正是中高端主流品类，三层、多层实木复合占比高的地板企业成本直接下降；独板实木仍征</span></td>
+</tr>
+<tr>
+  <td><span>烟花爆竹</span></td>
+  <td><span>生产 15% 拆成生产 10% + 批发 5%</span></td>
+  <td><span class="flat">合计不变</span></td>
+  <td><span>批发环节纳入征管，小作坊和地下批发的逃税空间收窄，正规生产商的相对优势提升</span></td>
+</tr>
+<tr>
+  <td><span>游艇</span></td>
+  <td><span>范围扩至 5 米以上各类游艇，24 米及以上税率 15%</span></td>
+  <td><span class="up">加税</span></td>
+  <td><span>小型休闲艇从免税变纳税，进口艇和国产艇都承压；帆船等非机动艇不在范围内</span></td>
+</tr>
+<tr>
+  <td><span>摩托车</span></td>
+  <td><span>生产 → 零售，税率不变</span></td>
+  <td><span class="flat">基本持平</span></td>
+  <td><span>征管抓手是注册登记，品牌厂商相对受益，低价杂牌承压；出口不受影响</span></td>
+</tr>
+<tr>
+  <td><span>电池</span></td>
+  <td><span>锂电 2026 年 9 月起 2%、2027 年 9 月起 4%；光伏 2027 年 4 月起 2%、2028 年 4 月起 4%</span></td>
+  <td><span class="up">加税</span></td>
+  <td><span>对动力电池和组件企业是直接成本；钠电、固态、燃料电池及钙钛矿、叠层、砷化镓电池 2028 年底前免征——税在替技术路线投票</span></td>
+</tr>
+<tr>
+  <td><span>烟、成品油、酒</span></td>
+  <td><span>本轮未动</span></td>
+  <td><span class="flat">待定</span></td>
+  <td><span>收入规模大、零售监管不完备。成品油若后移，加油站体系和两桶油销售板块的现金流会受巨大冲击</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<p>珠宝这一项值得多说一句，因为它是最容易被误读的「利好」：<b>税率从 10% 降到 5% 只针对「其他贵重首饰和珠宝玉石」，金银首饰、铂金首饰、钻石及钻石饰品本来就是零售环节 5%，这次不变。</b>所以以黄金克重销售为主的品牌，几乎拿不到减税；受益的是镶嵌、K 金、彩宝、翡翠、玉石这些高毛利品类占比较高的零售商。</p>
+</section>
+
+<section id="geo">
+<h2>08 · 财政地理：谁失去，谁得到</h2>
+<p>过去是「消费税不消费」——消费发生在别处，税收留在产地。一辆车在北京生产，就在北京缴税；城建税、教育费附加也跟着留在北京。后移之后，车在哪里上牌，税就落在哪里。</p>
+
+<div class="two">
+  <div class="panel bad">
+    <h4>短期承压：产地型城市</h4>
+    <ul>
+      <li><b>汽车城</b>：长春、柳州、重庆、十堰、上海、广州、西安、合肥——产能集中、消费外流</li>
+      <li><b>酒城</b>：遵义、宜宾、泸州、宿迁、亳州——白酒消费税高度集中于少数产区</li>
+      <li>失去的不只是消费税，还有随税附征的城建税与教育费附加</li>
+    </ul>
+  </div>
+  <div class="panel good">
+    <h4>中期受益：消费型省份</h4>
+    <ul>
+      <li>广东、江苏、浙江、山东、河南、四川等人口与消费大省</li>
+      <li>税源从「谁建厂」转向「谁卖车、谁卖酒」</li>
+      <li>地方激励从「抢项目、抢产能」转向「抢消费、抢人流」</li>
+    </ul>
+  </div>
+</div>
+
+<div class="note">
+  <b>两个必须分清的时间尺度：</b>2027 年只是「税源统计跟着消费走」，钱仍然归中央，地方拿不到一分；真正改变地方行为的，是后续「收入下划地方」的方案落地。前者是数据，后者才是激励。把两步混为一谈，会严重高估短期影响。
+</div>
+</section>
+
+<section id="watch">
+<h2>09 · 时间表与观察点</h2>
+
+<ul class="timeline">
+  <li class="done"><b>2024.07</b>二十届三中全会提出「推进消费税征收环节后移并稳步下划地方」<span class="d">确立改革方向</span></li>
+  <li class="done"><b>2026.03</b>政府工作报告：调整优化征税范围、税率，推进部分品目征收环节后移<span class="d">写入年度任务</span></li>
+  <li class="done"><b>2026.04.01</b>啤酒「孰高」规则实施<span class="d">关联销售避税空间收窄</span></li>
+  <li class="done"><b>2026.09.01</b>锂电池按 2% 开征，钠电、固态、燃料电池免征至 2028 年底<span class="d">分步恢复税收中性</span></li>
+  <li class="done"><b>2026.12.14</b>五品目后移公告发布（2026 年第 31 号）<span class="d">首批清单落地</span></li>
+  <li><b>2027.01.01</b>五品目改在零售环节征收<span class="d">汽车、摩托、游艇、珠宝、烟花</span></li>
+  <li><b>2027.03.01</b>珠宝玉石过渡期结束，一律按新环节、新税率申报<span class="d">此前的库存不再豁免</span></li>
+  <li><b>2027.09.01 / 2028.04.01</b>锂电池、光伏电池税率分别升至 4%<span class="d">缓冲期结束</span></li>
+  <li><b>待定</b>五品目消费税收入下划地方；烟、酒、成品油是否后移<span class="d">真正改变激励的两个开关</span></li>
+</ul>
+
+<h3>四个需要盯住的观察点</h3>
+<ul class="clean">
+  <li><b>下划地方的时点与分成方式。</b>这是整个改革里唯一能真正改变地方行为的一步。按什么口径分、按消费地还是按销售主体注册地分，会直接决定地方政府是去促消费，还是去抢经销商注册。</li>
+  <li><b>白酒是否、何时进入名单。</b>关键信号不是公告，而是征管准备：申报表、计税价格核定、发票链条。这些动作已经在做。</li>
+  <li><b>税率是否真的中性。</b>珠宝示范了「降率换税基」。白酒若后移，从价税率下调幅度、从量税是否保留，决定行业内部谁被牺牲。</li>
+  <li><b>价格传导的合规红线。</b>公告专门写了「企业不得借税收政策调整恶意调价、虚假宣传」。这意味着 2027 年初想把税负全额转嫁给终端，会面临监管和舆论压力，更可能是厂家下调批发价、自己吸收一部分。</li>
+</ul>
+
+<h3>这份判断可能在哪儿出错</h3>
+<p>一是白酒的税负测算高度依赖渠道价格假设，同一家公司在不同渠道结构下结论可以相反；二是「现金流改善」的幅度取决于库存周转天数，不同车企差异很大，不能用行业均值套；三是地方激励的变化被普遍高估——在收入真正下划之前，产地城市失去的只是统计口径，不是真金白银。</p>
+</section>
+
+<section id="sources">
+<h2>10 · 资料来源</h2>
+<ol class="src">
+  <li>财政部、海关总署、税务总局：《关于调整消费税征收环节等有关事项的公告》（2026 年第 31 号），2026-12-14。<a href="https://szs.mof.gov.cn/zhengcefabu/202612/t20261214_4006479.htm">szs.mof.gov.cn</a></li>
+  <li>财政部：三部门有关司负责人就调整消费税征收环节等有关事项答记者问，2026-12-14。<a href="https://m.mof.gov.cn/zcjd/202612/t20261214_4006482.htm">m.mof.gov.cn</a></li>
+  <li>国家税务总局：《明年 1 月 1 日起实施 小汽车等五个品目消费税征收环节调整在即》（转载经济参考报），2026-12-15。<a href="https://www.chinatax.gov.cn/chinatax/n810219/n810780/c5254286/content.html">chinatax.gov.cn</a></li>
+  <li>新华社：《消费税改革迎重要进展 部分品目征收环节后移》，2026-12-14。<a href="http://www.xinhuanet.com/fortune/20261214/15663eb197a54042a1a9685e96160094/c.html">xinhuanet.com</a></li>
+  <li>国家税务总局：关于啤酒计征消费税有关问题的公告（2026 年第 8 号）及官方解读。<a href="https://fgk.chinatax.gov.cn/zcfgk/c100015/c5248638/content.html">fgk.chinatax.gov.cn</a></li>
+  <li>国家税务总局 12366：啤酒的消费税单位税额分类标准。<a href="https://12366.chinatax.gov.cn/fwtz/print?bh=0000000002010111900232&amp;iszs=1">12366.chinatax.gov.cn</a></li>
+  <li>财政部、海关总署、税务总局：《关于调整部分电池消费税政策的公告》（2026 年第 20 号）。<a href="https://fgk.chinatax.gov.cn/zcfgk/c102416/c5251171/content.html">fgk.chinatax.gov.cn</a></li>
+  <li>中金公司：《消费税改革迈出重要一步，地方财政收入将与本地消费规模直接挂钩》，2026-12-15。<a href="https://cj.sina.com.cn/articles/view/1704103183/65928d0f0200bjvho">cj.sina.com.cn</a></li>
+  <li>中信证券：《消费税改革落地，征收环节后移先行》，2026-12-15。<a href="https://m.gelonghui.com/p/7756396">gelonghui.com</a></li>
+  <li>上海证券报 / 央视网汽车频道：崔东树谈消费税后移对车企现金流与车价的影响，2026-12-14 / 15。<a href="https://auto.cctv.com/2026/12/15/ARTIpWVv8iwLzAPcVD7eI1Lo261215.shtml">auto.cctv.com</a></li>
+  <li>证券时报：《酒业再议消费税：700 亿元年税收如何分配》，2024-07。<a href="https://www.stcn.com/article/detail/1261010.html">stcn.com</a></li>
+  <li>行业跟踪报告：《如何看待白酒消费税改演绎路径及影响》，2024-07。<a href="https://pdf.dfcfw.com/pdf/H3_AP202407091637710524_1.pdf">pdf.dfcfw.com</a></li>
+  <li>《Financial Impact of Consumption Tax Collection Point Shift in the Chinese Baijiu Industry》，2025。<a href="https://pdfs.semanticscholar.org/73a8/5fc4ef0c5efbdd9fb0cf3185dd4c1c4ab621.pdf">semanticscholar.org</a></li>
+</ol>
+</section>
+
+<footer>
+  <p>本页为税制与行业影响的结构性梳理，所有公司名称仅作制度说明的举例，不构成任何证券的推荐或投资建议。政策细节以财政部、国家税务总局正式文本为准；文中涉及的税负测算均建立在特定渠道价格假设之上，实际结果会随价格、渠道结构变化而不同。</p>
+  <p>整理于 2026-12-15 · <a href="/">返回首页</a></p>
+</footer>
+
+</main>
+</body>
+</html>
