@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI推理成本下降与电力需求暴涨：杰文斯悖论的产业全景</title>
+<meta name="description" content="AI 推理成本快速下降，为什么总用电反而加速上涨？从 Google Gemini、OpenRouter、庆阳与大同算力枢纽、Meta Hyperion 四个案例，拆解杰文斯悖论的机制、六个层面、未来推演与观察指标。">
+<meta property="og:title" content="AI推理成本下降与电力需求暴涨：杰文斯悖论的产业全景">
+<meta property="og:description" content="单次文本查询能耗一年降 33 倍，Google 月 token 涨 49 倍，全球数据中心用电量 2030 年将接近翻倍——效率没有省下电，反而把 AI 推进了更多场景。">
+<meta property="og:type" content="article">
+<style>
+:root{color-scheme:light dark;--bg:#f7f8fa;--paper:#fff;--text:#17212b;--muted:#5c6b78;--line:#dce3e9;--accent:#23577b;--soft:#edf3f7;--pos:#216b53;--posbg:#eef7f2;--neg:#a33838;--negbg:#fbf0f0;--warn:#8a6100;--warnbg:#fdf6e7}
+@media(prefers-color-scheme:dark){:root{--bg:#111820;--paper:#18232e;--text:#e3ebf3;--muted:#a8b7c4;--line:#364552;--accent:#99c8ec;--soft:#223544;--pos:#82d6b3;--posbg:#1b3129;--neg:#f1a1a1;--negbg:#342226;--warn:#e6c079;--warnbg:#332c1d}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.78 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:1020px;margin:0 auto;padding:0 22px 90px}
+a{color:var(--accent);text-underline-offset:3px;overflow-wrap:anywhere}
+sup.src a{font-size:.72em;text-decoration:none;padding:0 1px}
+header.top{padding:38px 0 26px;border-bottom:1px solid var(--line)}
+.eyebrow{font-size:.8rem;letter-spacing:.14em;color:var(--muted);font-weight:700;text-transform:uppercase}
+h1{font-size:clamp(1.95rem,5.2vw,3rem);line-height:1.16;letter-spacing:-.03em;margin:14px 0 6px;font-weight:800}
+.subtitle{font-size:clamp(1.05rem,2.4vw,1.35rem);font-weight:650;color:var(--muted);margin:0 0 14px;letter-spacing:.01em}
+h2{margin:3rem 0 1rem;line-height:1.35;font-size:1.52rem;font-weight:750;letter-spacing:-.01em}
+h3{font-size:1.1rem;margin:1.9rem 0 .55rem;font-weight:700}
+h4{margin:0 0 8px;font-size:.98rem;letter-spacing:.01em}
+p{margin:.72rem 0 1rem}
+small,.muted{color:var(--muted)}
+.lead{font-size:1.16rem;max-width:820px;line-height:1.62}
+.meta{font-size:.88rem;color:var(--muted);margin-top:18px}
+.callout{border-left:4px solid var(--accent);background:var(--soft);padding:17px 21px;margin:22px 0;border-radius:0 10px 10px 0}
+.callout p:last-child{margin-bottom:0}
+nav.toc{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);margin:0 -22px 30px;padding:10px 22px;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.9rem}
+nav.toc a{text-decoration:none;color:var(--muted)}
+nav.toc a:hover{color:var(--accent)}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:26px 0 8px}
+.stat{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:15px 15px 13px}
+.stat span.lbl{display:block;font-size:.78rem;color:var(--muted);line-height:1.4}
+.stat strong{display:block;font-size:1.42rem;line-height:1.25;margin:7px 0 3px;letter-spacing:-.02em}
+.stat span.sub{display:block;font-size:.76rem;color:var(--muted);line-height:1.35}
+.formula{overflow-x:auto;margin:22px 0;padding:20px 24px;border-radius:14px;background:#111827;color:#f8fafc;text-align:center;font-family:"Times New Roman","STIX Two Math",Georgia,serif;font-size:clamp(17px,2.4vw,22px);line-height:1.55}
+.formula small{display:block;color:#a9b8c9;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;font-size:.68em;margin-top:8px;letter-spacing:.01em}
+.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:stretch;gap:10px;margin:24px 0}
+.node{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 17px}
+.node span.t{display:block;font-size:.74rem;letter-spacing:.1em;color:var(--muted);font-weight:700}
+.node strong{display:block;font-size:1.04rem;margin:6px 0 4px}
+.node span.d{display:block;font-size:.85rem;color:var(--muted);line-height:1.55}
+.arrow{display:flex;align-items:center;font-size:1.45rem;color:var(--accent);font-weight:700}
+.mech{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}
+.mech>div{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px}
+.mech span.k{display:block;font-size:.74rem;letter-spacing:.1em;color:var(--muted);font-weight:700}
+.mech strong{display:block;font-size:1rem;margin:6px 0 6px}
+.mech span.v{display:block;font-size:.87rem;color:var(--muted);line-height:1.6}
+.scroll{overflow-x:auto;margin:18px 0;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:.92rem;background:var(--paper);border-radius:10px;overflow:hidden}
+th,td{padding:11px 13px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;line-height:1.55}
+th{background:var(--soft);font-size:.8rem;letter-spacing:.02em;font-weight:700}
+tbody tr:last-child td{border-bottom:none}
+td.num,th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.up{color:var(--neg);font-weight:700}
+.down{color:var(--pos);font-weight:700}
+.flat{color:var(--muted);font-weight:700}
+ul,ol{margin:.6rem 0 1rem;padding-left:1.3rem}
+li{margin:.4rem 0}
+ul.clean{list-style:none;padding:0;display:grid;gap:10px}
+ul.clean li{position:relative;padding:14px 16px 14px 46px;border:1px solid var(--line);border-radius:12px;background:var(--paper);margin:0;font-size:.94rem;line-height:1.65}
+ul.clean li::before{position:absolute;left:16px;top:13px;font-weight:900}
+ul.good li::before{content:"+";color:var(--pos)}
+ul.bad li::before{content:"−";color:var(--neg)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+.panel{border-radius:12px;padding:16px 18px;border:1px solid var(--line);background:var(--paper)}
+.panel.good{background:var(--posbg);border-color:color-mix(in srgb,var(--pos) 25%,var(--line))}
+.panel.bad{background:var(--negbg);border-color:color-mix(in srgb,var(--neg) 25%,var(--line))}
+.panel h4{margin:0 0 8px}
+.panel.good h4{color:var(--pos)}
+.panel.bad h4{color:var(--neg)}
+.panel ul{margin:0;padding-left:1.1rem;font-size:.9rem;line-height:1.65}
+.case{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:20px 0}
+.case h3{margin:0 0 4px;font-size:1.14rem}
+.case .kicker{font-size:.76rem;letter-spacing:.1em;color:var(--muted);font-weight:700;text-transform:uppercase}
+.case p:last-child{margin-bottom:0}
+.case .verdict{font-weight:700;color:var(--accent)}
+.timeline{list-style:none;padding:0;margin:22px 0;border-left:2px solid var(--line);margin-left:8px}
+.timeline li{position:relative;padding:0 0 18px 22px;font-size:.94rem}
+.timeline li::before{content:"";position:absolute;left:-7px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--paper);border:2px solid var(--accent)}
+.timeline li.done::before{background:var(--accent)}
+.timeline b{display:block;font-size:.84rem;letter-spacing:.04em;color:var(--accent);font-weight:700}
+.timeline span.d{display:block;color:var(--muted);font-size:.88rem;margin-top:2px}
+.note{background:var(--warnbg);border:1px solid color-mix(in srgb,var(--warn) 30%,var(--line));border-radius:10px;padding:13px 16px;font-size:.88rem;line-height:1.65;margin:16px 0}
+.note b{color:var(--warn)}
+.tag{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.04em;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted);vertical-align:middle;margin-left:6px;white-space:nowrap}
+.tag.est{color:var(--warn);border-color:color-mix(in srgb,var(--warn) 40%,var(--line))}
+.tag.fact{color:var(--pos);border-color:color-mix(in srgb,var(--pos) 40%,var(--line))}
+footer{border-top:1px solid var(--line);margin-top:46px;padding-top:22px;font-size:.86rem;color:var(--muted)}
+ol.src{font-size:.86rem;line-height:1.7;padding-left:1.3rem}
+ol.src li{margin:.35rem 0}
+.back{display:inline-block;margin-bottom:22px;font-size:.9rem;text-decoration:none}
+@media(max-width:820px){.stats{grid-template-columns:repeat(2,1fr)}.mech{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}.flow{grid-template-columns:1fr;gap:8px}.arrow{justify-content:center;transform:rotate(90deg);height:24px}}
+@media(max-width:560px){main{padding:0 16px 70px}nav.toc{margin:0 -16px 24px;padding:9px 16px;gap:6px 14px;font-size:.84rem}th,td{padding:9px 10px;font-size:.86rem}h2{font-size:1.32rem;margin-top:2.4rem}.mech{grid-template-columns:1fr}}
+@media print{body{background:#fff;color:#111}nav.toc{display:none}.stat,.node,.panel,ul.clean li,.case{break-inside:avoid}h2{break-after:avoid}}
+</style>
+</head>
+<body><main>
+
+<a class="back" href="/">← 返回已发布页面</a>
+
+<header class="top">
+  <p class="eyebrow">Industry Watch · 产业观察</p>
+  <h1>AI 推理成本下降<br>与电力需求暴涨</h1>
+  <p class="subtitle">杰文斯悖论的产业全景</p>
+  <p class="lead">推理越来越便宜，电表却越转越快。这不是效率失灵，而是杰文斯悖论在 AI 产业链上的完整演示：单位成本下降把使用门槛拆掉，释放出远超效率增益的算力需求；省下来的每一分钱，都以更大的用量回到系统里。</p>
+  <p class="meta">整理：2026-12-23 · 数据截至 2026 年 12 月 · 来源均为公开披露，见文末资料来源 · 本文为产业研究，不构成任何投资建议</p>
+</header>
+
+<nav class="toc" aria-label="章节">
+  <a href="#conclusion">核心结论</a>
+  <a href="#account">一笔账</a>
+  <a href="#jevons">悖论机制</a>
+  <a href="#six">六个层面</a>
+  <a href="#cases">实证案例</a>
+  <a href="#outlook">未来推演</a>
+  <a href="#forces">推拉力量</a>
+  <a href="#watch">观察指标</a>
+  <a href="#sources">资料来源</a>
+</nav>
+
+<div class="callout">
+  <p><b>一句话结论：</b>AI 推理成本的快速下降并不会带来总电力消耗的减少，反而会推动算力总需求与用电量加速上涨。这是<b>杰文斯悖论</b>在 AI 产业的典型体现：单位效率提升降低了使用门槛，刺激出远超效率增益的需求爆发，最终总资源消耗不降反升。未来 5 年，单位推理成本仍将保持快速下降，但总电力需求会同步高速增长——<b>电力基础设施正在取代芯片产能，成为 AI 产业扩张的核心硬约束。</b></p>
+</div>
+
+<div class="stats" aria-label="关键数字">
+  <div class="stat"><span class="lbl">Gemini 单次文本查询能耗</span><strong>↓ 33×</strong><span class="sub">中位提示 · 2024.5→2025.5</span></div>
+  <div class="stat"><span class="lbl">Google 全平台月 Token</span><strong>49×</strong><span class="sub">2024.5→2025.5；2026.5 同比再增 7 倍</span></div>
+  <div class="stat"><span class="lbl">OpenRouter 付费 Token 单价</span><strong>−84%</strong><span class="sub">2026.1→2026.11；用量 52×，支出 8.4×</span></div>
+  <div class="stat"><span class="lbl">全球数据中心用电量</span><strong>485→950</strong><span class="sub">TWh · 2025→2030 基准情景 · IEA</span></div>
+  <div class="stat"><span class="lbl">AI 专用数据中心用电</span><strong>× 3</strong><span class="sub">2025→2030；2025 单年 +50%</span></div>
+</div>
+
+<section id="conclusion">
+<h2>01 · 核心结论：省下来的，被用量成倍拿回去</h2>
+<p>讨论 AI 的能耗，最容易犯的错是只盯着「单次查询用了多少电」。单次能耗确实在暴跌——Google 的中位 Gemini 文本提示一年内降到原来的 1/33，2025 年 5 月只要 0.24 Wh，比看 9 秒电视还低。但同一时期，Google 各平台每月处理的 token 从 9.7 万亿涨到 480 万亿，约 <b>49 倍</b>。</p>
+<p>把两笔账放在一起：单次能耗降到 1/33，调用量涨到 49 倍，总体推理能耗约是上一年的 <b>1.5 倍</b>（49 ÷ 33，粗算，未计请求长度与产品结构变化）。效率提升没有把总用电压下去，只是把它推到了更高的量级上。</p>
+<div class="formula">总用电 = 单任务能耗 × 任务调用量 × 设施放大系数<small>PUE、冗余容量、冷却与配电损耗等统称设施放大系数</small></div>
+<p>AI 的特殊之处在于，等式右边三项在同时变化，而且第二项通常跑得比第一项更快。模型越便宜，能做的任务就越多：从一问一答到长上下文推理，从文本到图像与视频，从人手动触发到 Agent 7×24 小时自主运行；原本算不过账的场景，在成本跨过某个阈值之后突然变得可行。</p>
+<p>这就是 <b>杰文斯悖论</b>（Jevons paradox）：技术进步提升了资源使用效率，但需求弹性远大于效率提升幅度，最终总消耗量反而上升。它在煤炭、石油、照明、航空燃油上一再出现，如今轮到 AI 算力与电力。</p>
+</section>
+
+<section id="account">
+<h2>02 · 先把这笔账算清楚</h2>
+<p>不需要复杂模型，一组可比的数据已经把账算平了。<b>OpenRouter 的 2026 年</b>是教科书级样本：年初到 11 月下旬，每百万付费 token 的均价从 $0.88 降到约 $0.14，跌掉 84%；同期周度付费 token 量涨到 <b>52 倍</b>，付费支出涨到 <b>8.4 倍</b>。<sup class="src"><a href="#src-5">[5]</a></sup></p>
+<div class="flow">
+  <div class="node"><span class="t">价格</span><strong>−84%</strong><span class="d">$0.88 → $0.14 / 百万付费 token，单价变为原来的 0.16</span></div>
+  <div class="arrow" aria-hidden="true">×</div>
+  <div class="node"><span class="t">用量</span><strong>52×</strong><span class="d">周度付费 token，2026 年 1 月 → 11 月</span></div>
+  <div class="arrow" aria-hidden="true">=</div>
+  <div class="node"><span class="t">总支出</span><strong>8.4×</strong><span class="d">0.16 × 52 ≈ 8.4，与平台披露一致</span></div>
+</div>
+<p style="text-align:center;color:var(--muted);font-size:.86rem;margin-top:-8px">OpenRouter 2026 年：支出 = 单价 × 用量，账是平的。<sup class="src"><a href="#src-5">[5]</a></sup></p>
+
+<h3>同一时期，四个口径的「效率 vs 用量」</h3>
+<div class="scroll">
+<table>
+<thead><tr><th>口径</th><th class="num">效率一侧</th><th class="num">用量一侧</th><th class="num">总量结果</th></tr></thead>
+<tbody>
+<tr><td><span>Google Gemini 文本查询</span></td><td class="num"><span class="down">单次能耗 −33×</span><br><small>2024.5→2025.5</small></td><td class="num"><span class="up">月 token +49×</span><br><small>2024.5→2025.5</small></td><td class="num"><span class="up">推理能耗约 +1.5×</span><br><small>粗算</small></td></tr>
+<tr><td><span>OpenRouter 平台</span></td><td class="num"><span class="down">单价 −84%</span><br><small>2026.1→2026.11</small></td><td class="num"><span class="up">付费 token +52×</span><br><small>周度；全年 +25×</small></td><td class="num"><span class="up">支出 +8.4×</span><br><small>全年约 +9×</small></td></tr>
+<tr><td><span>全球数据中心</span></td><td class="num"><span class="down">单任务能耗每年 ≥10×</span><br><small>IEA 对近年 AI 任务的估计</small></td><td class="num"><span class="up">AI 使用量持续扩张</span><br><small>模型商活跃用户 3×、收入 5×</small></td><td class="num"><span class="up">用电 +17%（2025）</span><br><small>AI 专用数据中心 +50%</small></td></tr>
+<tr><td><span>甘肃庆阳算力园区</span></td><td class="num"><span class="down">单位算力成本下降</span><br><small>西部低电价 + 绿电</small></td><td class="num"><span class="up">算力规模 +2.6×</span><br><small>2026 年达 40.55 万 P</small></td><td class="num"><span class="up">园区用电 +144.74%</span><br><small>2026 年 1–10 月</small></td></tr>
+</tbody>
+</table>
+</div>
+<p>四个口径指向同一个方向：<b>效率的分子在变小，用量的分母变得更快，总量于是向上。</b>这就是为什么「单位成本下降」不能直接推导出「总能耗下降」——中间隔着一条需求曲线。</p>
+</section>
+
+<section id="jevons">
+<h2>03 · 杰文斯悖论：效率提升为何反推总消耗</h2>
+<p>1865 年，英国经济学家威廉·斯坦利·杰文斯在《煤炭问题》里记录了一个反直觉的现象：瓦特改良蒸汽机之后，单位马力小时的耗煤量明显下降，但英国全国的煤炭消费量反而加速上升。<sup class="src"><a href="#src-18">[18]</a></sup>原因不复杂——效率提高了，用蒸汽动力做每件事都变得更便宜，于是越来越多原先不值得做的事被做了起来。</p>
+<p>杰文斯悖论不是「效率没用」，而是三个条件同时成立时的必然结果：</p>
+<div class="mech">
+  <div><span class="k">条件一 · 价格弹性</span><strong>需求对成本高度敏感</strong><span class="v">单位成本下降能带来更大幅度的用量增长，即需求价格弹性大于 1；价格降得越狠，用量膨胀得越快。</span></div>
+  <div><span class="k">条件二 · 新用途</span><strong>原本不经济的场景被解锁</strong><span class="v">成本越过阈值后，视频生成、长推理、自主 Agent 等原本「算不过账」的任务变得可行，需求曲线整体右移。</span></div>
+  <div><span class="k">条件三 · 互补要素</span><strong>瓶颈从技术转向资源</strong><span class="v">当芯片、算法、电力都能同步扩张时，总消耗一路向上；直到电力、电网、土地、水成为硬约束，增长才会换挡。</span></div>
+</div>
+<p>AI 恰好三条全中。单位推理成本一年下降数倍，需求弹性极大，新场景（多模态、推理、Agent）还在不断被解锁；而电力、电网、燃气轮机、变压器正成为这条链条上最难扩张的一环。<b>效率提升的结果，不是把 AI 的总消耗压下去，而是把整个产业的瓶颈从芯片搬到了电厂。</b></p>
+<div class="note">
+  <b>边界也要说清楚：</b>杰文斯悖论不是物理定律。如果需求趋于饱和、或者效率提升快过需求扩张，总能耗仍可能见顶。判断当下的 AI 是否处在「悖论区间」，要盯住用量增速与单耗降速的赛跑——这也是第八节观察指标要回答的问题。
+</div>
+</section>
+
+<section id="six">
+<h2>04 · AI 的杰文斯悖论：六个层面</h2>
+<p>从芯片到电网，从单个请求到企业预算，同一套逻辑在六个层面上重复出现。</p>
+
+<div class="mech">
+  <div><span class="k">01 · 推理侧</span><strong>单任务能耗暴跌，总用量逆势上涨</strong><span class="v">Gemini 中位文本查询能耗一年降 33 倍；Google 月 token 同期涨 49 倍，2026 年 5 月达到 3.2 千万亿/月，同比再增 7 倍。<sup class="src"><a href="#src-1">[1]</a><a href="#src-4">[4]</a></sup></span></div>
+  <div><span class="k">02 · 训练侧</span><strong>算力需求跑赢能效提升</strong><span class="v">前沿模型训练算力自 2020 年以来约 5×/年，每 5.2 个月翻倍；AI 超算整体能效每年只提升 1.34×（约省 25% 电）；领先芯片能效约 +40%/年。<sup class="src"><a href="#src-10">[10]</a><a href="#src-11">[11]</a><a href="#src-12">[12]</a></sup></span></div>
+  <div><span class="k">03 · 硬件侧</span><strong>单芯片更省电，集群反而更大</strong><span class="v">B200 每瓦算力约为 A100 的 3 倍；但领先 AI 超算的功率需求 2019–2025 年约每 13 个月翻倍。单机架功率密度 5 年增 11 倍，2027 年单柜峰值功率预计相当于 65 户家庭。<sup class="src"><a href="#src-10">[10]</a><a href="#src-12">[12]</a><a href="#src-8">[8]</a></sup></span></div>
+  <div><span class="k">04 · 场景侧</span><strong>越便宜，越去做更重的事</strong><span class="v">视频生成、推理、Agent 单次查询能耗可达简单文本的数百至数千倍；OpenRouter 上 Agent API Key 已贡献 2026 年 11 月 79% 的 token，一年前只有 19%。<sup class="src"><a href="#src-8">[8]</a><a href="#src-5">[5]</a></sup></span></div>
+  <div><span class="k">05 · 基建侧</span><strong>PUE 降不动了，用电量翻倍</strong><span class="v">行业平均 PUE 连续 6–7 年停在 1.52–1.54；2025 年全球数据中心用电 +17%，AI 专用 +50%；2025–2030 年数据中心用电量 485→950 TWh，AI 专用翻三倍。<sup class="src"><a href="#src-13">[13]</a><a href="#src-8">[8]</a></sup></span></div>
+  <div><span class="k">06 · 经济侧</span><strong>单价下降，预算反而上升</strong><span class="v">OpenRouter 单价 −84%、支出 +8.4×；前五大科技公司 2025 年资本开支超 4,000 亿美元，2026 年预计再增 75%；主要模型商过去一年收入 5×、活跃用户 3×。<sup class="src"><a href="#src-5">[5]</a><a href="#src-8">[8]</a></sup></span></div>
+</div>
+
+<h3>场景侧的三种升级路径</h3>
+<ul class="clean good">
+  <li><b>模态升级：</b>从文本到图像、视频生成。IEA 指出，视频生成、推理和 Agent 类任务单次查询能耗可以是简单文本的数百到数千倍——单位 token 更便宜，但一次任务消耗的 token 与算力反而更多。<sup class="src"><a href="#src-8">[8]</a></sup></li>
+  <li><b>模式升级：</b>从人工触发到自主 Agent。人类注意力不再是上限，Agent 可以 7×24 小时循环调用工具、读取上下文、自我修正；OpenRouter 上 Agent 流量占比一年内从 19% 升到 79%，Agent 的平均单请求 token 达 8.6 万。<sup class="src"><a href="#src-5">[5]</a><a href="#src-7">[7]</a></sup></li>
+  <li><b>渗透升级：</b>从尝鲜功能变成基础设施。Gemini App 月活已超 10 亿，Google 的模型 API 每分钟处理约 320 亿 token；模型的调用位置从独立聊天框，嵌入搜索、办公、手机系统与几乎所有数字流程。<sup class="src"><a href="#src-4">[4]</a></sup></li>
+</ul>
+</section>
+
+<section id="cases">
+<h2>05 · 四个实证案例</h2>
+<p>宏观数字容易抽象，下面四个案例分别代表云厂商、模型聚合平台、区域算力枢纽和超大规模自建园区，看同一条逻辑如何在不同位置落地。</p>
+
+<div class="case">
+  <p class="kicker">Case 1 · Google / Gemini</p>
+  <h3>单次查询能耗降 33 倍，总用电反而 +37%</h3>
+  <p>Google 2025 年 8 月公开的测量显示：中位 Gemini Apps 文本提示消耗 <b>0.24 Wh</b> 电、0.03 gCO₂e、0.26 mL 水（涵盖加速器、主机 CPU/内存、闲置容量与数据中心开销）；截至 2025 年 5 月的 12 个月里，单次提示能耗下降 <b>33 倍</b>、碳足迹下降 44 倍。<sup class="src"><a href="#src-1">[1]</a><a href="#src-2">[2]</a></sup></p>
+  <div class="scroll">
+  <table>
+  <thead><tr><th>时点</th><th>指标</th><th class="num">数值</th><th class="num">变化</th></tr></thead>
+  <tbody>
+  <tr><td><span>2024.05</span></td><td><span>Google 全平台月处理 token</span></td><td class="num"><span>9.7 万亿</span></td><td class="num"><span class="flat">—</span></td></tr>
+  <tr><td><span>2025.05</span></td><td><span>Google 全平台月处理 token</span></td><td class="num"><span>480 万亿</span></td><td class="num"><span class="up">≈ 49×</span></td></tr>
+  <tr><td><span>2025.05</span></td><td><span>Gemini 中位文本提示能耗</span></td><td class="num"><span>0.24 Wh</span></td><td class="num"><span class="down">−33×（同比）</span></td></tr>
+  <tr><td><span>2025 全年</span></td><td><span>Google 年度用电需求</span></td><td class="num"><span>—</span></td><td class="num"><span class="up">+37%（历史最大增幅）</span></td></tr>
+  <tr><td><span>2025 全年</span></td><td><span>Google 总排放</span></td><td class="num"><span>约 1,450 万吨 CO₂e</span></td><td class="num"><span class="up">+18% 同比；较 2019 +81%</span></td></tr>
+  <tr><td><span>2026.05</span></td><td><span>Google 全平台月处理 token</span></td><td class="num"><span>3.2 千万亿</span></td><td class="num"><span class="up">+7×（同比）</span></td></tr>
+  </tbody>
+  </table>
+  </div>
+  <p>单次效率提升已经极端到「比看 9 秒电视还省」，但 Gemini 全面嵌入搜索、办公与系统之后，调用次数、上下文长度、推理轮次一起放大。<b>总用电和总排放没有跟着单次能耗下降，反而创下历史最大增幅</b>——效率提升被用量扩张完整抵消。<sup class="src"><a href="#src-3">[3]</a></sup></p>
+</div>
+
+<div class="case">
+  <p class="kicker">Case 2 · OpenRouter 聚合平台</p>
+  <h3>价格跌 84%，支出涨 8.4 倍</h3>
+  <p>OpenRouter 的《State of AI 2026》覆盖 2025 年 12 月至 2026 年 11 月的 3,130 万亿 token、2,090 亿次请求。2026 年 1 月到 11 月，每百万付费 token 的均价从 $0.88 降至约 $0.14（−84%），周度付费 token 量涨至 52 倍，付费支出涨至 8.4 倍；按全年口径，token 总量从 127.1 万亿增至 3,130 万亿（约 25 倍），请求数增长 595%，总支出约增长 9 倍。<sup class="src"><a href="#src-5">[5]</a><a href="#src-7">[7]</a></sup></p>
+  <div class="scroll">
+  <table>
+  <thead><tr><th>降价来源（2026 年 84% 跌幅的贡献拆分）</th><th class="num">贡献</th><th>说明</th></tr></thead>
+  <tbody>
+  <tr><td><span>Prompt 缓存</span></td><td class="num"><span class="down">33 个百分点</span></td><td><span>Agent 反复读取上下文，缓存输入成本远低于未缓存输入</span></td></tr>
+  <tr><td><span>流量转向开源权重模型</span></td><td class="num"><span class="down">28 个百分点</span></td><td><span>开源模型承接大量调用，拉低综合单价</span></td></tr>
+  <tr><td><span>输入 token 占比提升</span></td><td class="num"><span class="down">16 个百分点</span></td><td><span>输入单价低于输出，结构变化本身带来降价</span></td></tr>
+  <tr><td><span>更便宜的新模型</span></td><td class="num"><span class="down">约 3 个百分点</span></td><td><span>新模型定价更低，但对全市场影响有限</span></td></tr>
+  <tr><td><span>同模型直接下调标价</span></td><td class="num"><span class="flat">&lt; 1 个百分点</span></td><td><span>「价格战」不是主因，效率与结构才是</span></td></tr>
+  </tbody>
+  </table>
+  </div>
+  <p class="verdict">不是降价买来了通缩，是降价买来了量。</p>
+  <p>值得注意的是，2026 年 10 月平台支出曾连续 6 周走平——同期付费 token 仍从 31 倍升到 44 倍——随后才重新上行。这类「token 涨、支出不涨」的时段，是需求见顶或预算收紧最值得跟踪的早期信号。<sup class="src"><a href="#src-5">[5]</a></sup></p>
+</div>
+
+<div class="case">
+  <p class="kicker">Case 3 · 中国西部算力枢纽</p>
+  <h3>低电价吸引算力集聚，区域用电量暴涨</h3>
+  <div class="scroll">
+  <table>
+  <thead><tr><th>枢纽</th><th>用电与算力数据</th><th>说明</th></tr></thead>
+  <tbody>
+  <tr><td><span>甘肃庆阳<br>东数西算产业园</span></td><td><span><b>2026 年 1–10 月园区用电同比 +144.74%</b>，全年预计增速超 150%；2026 年算力规模 40.55 万 P、同比 +2.6 倍，智算占比超 99%</span></td><td><span>风光新能源就近供电 + 市场化交易购电，低电价与绿电吸引算力集聚</span></td></tr>
+  <tr><td><span>山西大同</span></td><td><span><b>2025 年算力产业用电 60.3 亿 kWh，同比 +39.48%</b>，超过煤炭成为第一大用电产业；占全网负荷 26.2%；5 年前仅 6.71 亿 kWh</span></td><td><span>2025 年全市数据中心用电约 62 亿 kWh，约为全市居民生活用电的 2 倍</span></td></tr>
+  </tbody>
+  </table>
+  </div>
+  <p>西部枢纽的逻辑是「用低电价换算力集聚」：单位算力成本被压低，于是本地算力规模加速扩张，反过来把区域用电量推高。<b>单位算力越便宜，区域用电总量反而越贵。</b><sup class="src"><a href="#src-14">[14]</a><a href="#src-15">[15]</a></sup></p>
+</div>
+
+<div class="case">
+  <p class="kicker">Case 4 · Meta Hyperion 超算</p>
+  <h3>5GW 算力园区，配 5.2GW 天然气电厂</h3>
+  <p>Meta 在路易斯安那州 Richland Parish 的 Hyperion 园区，2026 年 7 月宣布把 AI 优化数据中心的算力容量扩至 <b>5GW</b>，投资超过 500 亿美元；园区用电需求约 <b>4,500 MW</b>，超过新奥尔良峰值的 4 倍。<sup class="src"><a href="#src-16">[16]</a></sup></p>
+  <p>2026 年 12 月 16 日，路易斯安那州公共服务委员会以 4:1 批准 Entergy Louisiana 新建 <b>7 座天然气电厂、合计约 5.2GW</b>，作为约 150 亿美元配套计划的一部分；此前已批准另外 3 座燃气电厂。Meta 子公司签下 20 年购电协议，支付全部服务成本。<sup class="src"><a href="#src-17">[17]</a></sup></p>
+  <p>单园区 5GW 的电力规模，已经相当于一座中型城市。芯片能效再高，也绕不开一个朴素事实：<b>要跑更大的模型、服务更多的调用，最终还是要把发出来的电送进机柜。</b></p>
+</div>
+</section>
+
+<section id="outlook">
+<h2>06 · 未来推演：成本继续降，电力继续涨</h2>
+<div class="two">
+  <div class="panel good">
+    <h4>推理成本：长期下降，斜率逐步收窄</h4>
+    <ul>
+      <li><b>2026–2030：</b>硬件迭代、算法优化、规模效应三重叠加，单位推理成本仍有 90% 以上的下降空间 <span class="tag est">本页判断</span></li>
+      <li><b>2030 年后：</b>摩尔定律逼近物理极限，常规优化边际收益递减，成本下降速度明显放缓</li>
+      <li><b>远期变量：</b>存算一体、光子计算、3D 堆叠等新范式若商业化落地，可能带来阶跃式下降</li>
+    </ul>
+  </div>
+  <div class="panel bad">
+    <h4>电力需求：5 年接近翻倍，长期存拐点</h4>
+    <ul>
+      <li><b>基准情景：</b>全球数据中心用电量从 2025 年 485 TWh 增至 2030 年约 950 TWh，接近翻倍，约占全球用电 3%；AI 专用数据中心用电翻三倍 <span class="tag fact">IEA 基准</span></li>
+      <li><b>结构变化：</b>推理侧占比持续提升，自主 Agent、多模态生成成为核心增量</li>
+      <li><b>拐点预判：</b>2030–2035 年，随着场景渗透见顶、供给约束显现，用电增速有望从爆发式转向平稳增长 <span class="tag est">本页判断</span></li>
+    </ul>
+  </div>
+</div>
+
+<ul class="timeline">
+  <li class="done"><b>2024</b>全球数据中心用电约 415 TWh，占全球用电 1.5%<span class="d">IEA：美国占 45%，中国 25%，欧洲 15%</span></li>
+  <li class="done"><b>2025</b>数据中心用电 485 TWh（+17%）；AI 专用数据中心用电单年 +50%<span class="d">前五大科技公司资本开支超 4,000 亿美元</span></li>
+  <li class="done"><b>2026.12</b>路易斯安那批准 Meta Hyperion 配套 7 座燃气电厂、5.2GW<span class="d">单园区 5GW 级，电价与气电成为算力前置条件</span></li>
+  <li><b>2027</b>先进 AI 机架峰值功率预计相当于 65 户家庭<span class="d">单柜功率密度较 2020 年提升约 11 倍后再增约 4 倍</span></li>
+  <li><b>2030</b>全球数据中心用电量约 950 TWh，占全球用电约 3%；AI 专用数据中心用电翻三倍<span class="d">IEA 基准情景：2025–2030 年复合增速约 14%/年</span></li>
+  <li><b>2035</b>数据中心用电约 1,200 TWh；排放约 3.5 亿吨 CO₂e<span class="d">排放约占全球电力行业 2%；2030 年后不确定性显著放大</span></li>
+  <li><b>2030–2035</b>增速从爆发式转向平稳增长<span class="d">前提：渗透见顶、效率追上、供给约束开始定价</span></li>
+</ul>
+
+<h3>三种情景：什么条件下会偏离基准</h3>
+<div class="scroll">
+<table>
+<thead><tr><th>情景</th><th>触发条件</th><th>2030 年用电方向</th></tr></thead>
+<tbody>
+<tr><td><span><b>基准</b></span></td><td><span>AI 需求继续扩张，但电网、燃气轮机、变压器等供给瓶颈开始约束落地节奏；效率按历史趋势改善</span></td><td><span>数据中心约 950 TWh，AI 专用翻三倍</span></td></tr>
+<tr><td><span><b>加速</b></span></td><td><span>Agent、视频生成、长推理渗透快于预期；电力设备产能与并网瓶颈被投资缓解；模型厂商资本开支继续高增</span></td><td><span>高于基准；IEA 认为 2030 年后存在上行可能</span></td></tr>
+<tr><td><span><b>降温</b></span></td><td><span>企业付费意愿或消费者渗透见顶，支出停滞拉长；芯片能效或新范式突破；资本开支下修</span></td><td><span>低于基准；单耗降速跑赢用量增速</span></td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="note">
+  <b>时间尺度要分清：</b>未来 3–5 年，成本下降与电力上涨会同时发生，这是确定性最高的阶段；2030 年之后，IEA 自己也强调不确定性显著放大——需求、技术、政策任意一项变化，都可能改变曲线斜率。上面所有 2030 年之后的判断，都只是情景推演，不是预测。
+</div>
+</section>
+
+<section id="forces">
+<h2>07 · 什么在推动降本，什么在反向拉扯</h2>
+
+<div class="two">
+  <div class="panel good">
+    <h4>推动降本的核心动力</h4>
+    <ul>
+      <li><b>硬件技术：</b>领先 AI 芯片能效约 +40%/年（约 2.7 年翻倍）；B200 每瓦算力约为 A100 的 3 倍；GPU 能效 2008 年以来每年 +34%；2023 年以来 AI 芯片性价比每年 +49%。先进制程、3D 封装、专用推理芯片、CPO 互联继续加码。<sup class="src"><a href="#src-10">[10]</a><a href="#src-11">[11]</a></sup></li>
+      <li><b>算法优化：</b>MoE 稀疏架构、量化、缓存复用、推理引擎升级持续降低计算量。OpenRouter 2026 年 84% 的降价里，Prompt 缓存贡献 33 个百分点、开源权重模型切换贡献 28 个百分点。<sup class="src"><a href="#src-5">[5]</a><a href="#src-6">[6]</a></sup></li>
+      <li><b>规模效应：</b>集群调度效率提升、批量吞吐摊薄固定成本，市场竞争把效率红利让渡给用户；头部云厂商机队 PUE 已低至 1.09。<sup class="src"><a href="#src-13">[13]</a></sup></li>
+    </ul>
+  </div>
+  <div class="panel bad">
+    <h4>制约降本的反向力量</h4>
+    <ul>
+      <li><b>技术瓶颈：</b>摩尔定律边际递减；GPU 内存带宽 2008 年以来每年 +28%，慢于算力需求；HBM、EUV 等关键环节产能受限；AI 超算整体能效每年仅 1.34×，远慢于 5×/年的训练算力增长。<sup class="src"><a href="#src-11">[11]</a><a href="#src-12">[12]</a></sup></li>
+      <li><b>需求升级：</b>长推理、多模态、Agent 等高能耗场景占比提升——IEA 指出其单次查询能耗可达简单文本的数百至数千倍，拉高「平均单任务成本」。<sup class="src"><a href="#src-8">[8]</a></sup></li>
+      <li><b>基建约束：</b>行业平均 PUE 连续 6–7 年停在 1.52–1.54；机架功率密度 5 年增 11 倍；2025 年全球燃气轮机订单 +70%；现场燃气发电需超配 30%–70%，2030 年现场天然气规模约 15–27GW。<sup class="src"><a href="#src-13">[13]</a><a href="#src-8">[8]</a></sup></li>
+      <li><b>供需失衡：</b>需求爆发速度超过算力产能扩张速度时，会短期推高算力价格；但 2026 年推理单价仍在快速下降，说明竞争与技术进步目前仍占上风。</li>
+    </ul>
+  </div>
+</div>
+<p><b>两股力量并不矛盾：</b>推动降本的是「单次效率」，反向拉扯的是「总量扩张与物理约束」。前者决定 AI 能多便宜地渗入更多场景，后者决定这些场景能不能拿到足够的电。短期看前者更强，长期看后者更硬——因为芯片可以每 2.7 年翻倍能效，电网和燃气轮机不行。</p>
+</section>
+
+<section id="watch">
+<h2>08 · 观察指标：什么会证明「电力硬约束」在松动</h2>
+<p>杰文斯悖论是否继续成立，不需要等五年后的年报，下面七个指标可以按季度跟踪。</p>
+<ul class="clean good">
+  <li><b>单耗降幅 vs Token 增速。</b>Google 月 token 增速已经从 2024→2025 年的 49 倍降到 2025→2026 年的 7 倍；若 token 增速持续低于单次能耗降速，总用电才可能见顶。<sup class="src"><a href="#src-4">[4]</a></sup></li>
+  <li><b>支出是否停滞。</b>OpenRouter 2026 年 10 月支出曾连续 6 周走平（token 仍从 31× 升到 44×），随后恢复；若这种停滞从「数周」拉长到「一个季度以上」，是需求见顶或预算收紧的早期信号。<sup class="src"><a href="#src-5">[5]</a></sup></li>
+  <li><b>AI 专用数据中心用电增速。</b>IEA 数据：2025 年 +50%，基准假设 2025–2030 年翻三倍（年化约 24%）。若连续两年低于 15%–20%，说明效率或需求有一侧失速。<sup class="src"><a href="#src-8">[8]</a></sup></li>
+  <li><b>电力供给瓶颈。</b>燃气轮机订单（2025 年 +70%）、并网排队时长、现场燃气规模（IEA：2030 年 15–27GW）、变压器与储能交付周期；单机架功率密度 2027 年单柜峰值≈65 户家庭。<sup class="src"><a href="#src-8">[8]</a></sup></li>
+  <li><b>模型商的单位经济性。</b>主要模型商过去一年活跃用户 3×、收入 5×；若收入增速回落而 API 价格不再下降，说明需求或定价能力见顶。<sup class="src"><a href="#src-8">[8]</a></sup></li>
+  <li><b>技术与新范式。</b>光子计算、存算一体、3D 堆叠如果商业化，或芯片能效持续超过 40%/年，降本会再加速，电力约束相应后移。</li>
+  <li><b>资本开支。</b>前五大科技公司 2025 年资本开支超 4,000 亿美元、2026 年预计 +75%；capex 下修是需求见顶最直接的信号，也是最领先的信号。<sup class="src"><a href="#src-8">[8]</a></sup></li>
+</ul>
+
+<h3>这份判断可能在哪儿出错</h3>
+<p>一是<b>需求弹性可能低于预期</b>：企业落地慢、付费意愿弱、消费者使用频次见顶，都会让用量跑不赢单耗下降；杰文斯悖论需要需求持续扩张来支撑。二是<b>效率可能快于历史</b>：新范式或芯片架构跃迁，可能把单耗再压低一个数量级。三是<b>电力供给可能扩张更快</b>：天然气、核电、储能与电网投资的加速，可能让「硬约束」在 2030 年前后松动。四是<b>2030 年后的推演本质上是情景分析</b>，不是预测。</p>
+</section>
+
+<section id="sources">
+<h2>09 · 资料来源</h2>
+<ol class="src">
+  <li id="src-1">Google Research：《Measuring the environmental impact of delivering AI at Google Scale》，arXiv:2508.15734，2025-08。<a href="https://arxiv.org/abs/2508.15734">arxiv.org/abs/2508.15734</a></li>
+  <li id="src-2">Google：《Our approach to energy innovation and AI's environmental footprint》，2025-08-21。<a href="https://blog.google/company-news/outreach-and-initiatives/sustainability/google-ai-energy-efficiency/">blog.google</a></li>
+  <li id="src-3">ESG Dive：《Google's emissions continue to climb due to AI buildout》，2026-07-02；Trellis：《Google's AI expansion weighs heavily on climate goals》，2026-07-01。<a href="https://www.esgdive.com/news/googles-emissions-continue-to-climb-due-to-ai-buildout/824373/">esgdive.com</a> · <a href="https://trellis.net/article/googles-ai-expansion-weighs-heavily-on-climate-goals/">trellis.net</a></li>
+  <li id="src-4">Google I/O 2026 公开数据：全平台每月处理 token 超 3.2 千万亿、同比 7 倍；模型 API 每分钟约 320 亿 token；Gemini App 月活超 10 亿。见 51CTO（2026-05-20）、腾讯新闻（2026-05-20）、PPC Land（2026-10-29）。<a href="https://www.51cto.com/article/843769.html">51cto.com</a> · <a href="http://news.qq.com/rain/a/20260520A01NZU00">news.qq.com</a></li>
+  <li id="src-5">OpenRouter：《State of AI 2026》，2026-12-10。付费 token 周度 52×、单价 −84%（$0.88→约$0.14）、支出 8.4×；Agent 占 11 月 token 79%；降价来源拆分。<a href="https://openrouter.ai/data/newsletter/state-of-ai-2026">openrouter.ai/data/newsletter/state-of-ai-2026</a></li>
+  <li id="src-6">腾讯新闻：《过去一年，人类“烧掉”3130 万亿 Token丨OpenRouter 年度报告》，2026-12-09。缓存对降价的贡献及未缓存/输出成本倍数。<a href="http://news.qq.com/rain/a/20261209A08K2U00">news.qq.com</a></li>
+  <li id="src-7">AIBase：《OpenRouter's 2026 Report: Token Volume Up 25x as Agent Unit Costs Fall 88%》，2026-12-14。全年 127.1 万亿→3,130 万亿 token（约 25×）、请求 +595%、支出约 9×。<a href="https://news.aibase.com/flash/305025968135591200">news.aibase.com</a></li>
+  <li id="src-8">IEA：《Key Questions on Energy and AI — Executive Summary》，2026。数据中心用电 2025 年 485 TWh→2030 年约 950 TWh；AI 专用数据中心用电 2025 年 +50%、2025–2030 年翻三倍；单任务能耗每年降 ≥10×；视频/推理/Agent 单次能耗为文本的数百至数千倍；前五大科技公司资本开支与燃气轮机订单数据。<a href="https://www.iea.org/reports/key-questions-on-energy-and-ai/executive-summary">iea.org</a></li>
+  <li id="src-9">IEA：《Energy and AI》，2025。2024 年数据中心用电 415 TWh、占全球 1.5%；2030 年约 945 TWh；2035 年约 1,200 TWh。<a href="https://www.iea.org/reports/energy-and-ai">iea.org</a></li>
+  <li id="src-10">Epoch AI：《Topic Overview: AI Chips》，2026-11-18。领先 AI 芯片能效约 +40%/年（2.7 年翻倍）；B200 每瓦算力约为 A100 的 3 倍。<a href="https://epoch.ai/publications/chips-topic-overview">epoch.ai</a></li>
+  <li id="src-11">Epoch AI：《Training compute of frontier AI models grows by 4-5x per year》，2024-05-28；《Trends in AI》，2026-11。前沿模型训练算力 5×/年（2020 以来，5.2 个月翻倍）；GPU 能效 2008 年以来 +34%/年；AI 芯片性价比 2023 年以来 +49%/年。<a href="https://epoch.ai/blog/training-compute-of-frontier-ai-models-grows-by-4-5x-per-year">epoch.ai</a> · <a href="https://epoch.ai/trends">epoch.ai/trends</a></li>
+  <li id="src-12">Epoch AI：《Trends in AI Supercomputers》，arXiv:2504.16026，2025。2019–2025 年领先 AI 超算功率需求约每 13 个月翻倍；整体能效每年 1.34×（约省 25% 电）。<a href="https://arxiv.org/pdf/2504.16026">arxiv.org/pdf/2504.16026</a></li>
+  <li id="src-13">Uptime Institute：《Global Data Center Survey 2026》。2026 年行业平均 PUE 1.52，2025 年 1.54，连续 7 年基本持平；Google 2025 年机队 PUE 1.09。<a href="https://datacenter.uptimeinstitute.com/rs/711-RIA-145/images/UptimeInstitute.GlobalDataCenterSurvey.2026.pdf">uptimeinstitute.com</a></li>
+  <li id="src-14">华商网：《智算如何再造西部城市产业版图——“算力西行”走访调研》，2026-12-15；中新网甘肃：《庆阳全社会用电量首破 80 亿千瓦时》，2026-12-21。庆阳东数西算产业园 2026 年 1–10 月累计用电同比 +144.74%，全年预计超 150%；2026 年算力规模 40.55 万 P、同比 +2.6 倍。<a href="https://finance.hsw.cn/system/2026/1215/367127.shtml">finance.hsw.cn</a> · <a href="http://www.gs.chinanews.com/news/2026/12-21/399042.shtml">gs.chinanews.com</a></li>
+  <li id="src-15">大同市人民政府：《电力数据折射大同产业结构新变》，2026-04-03。2025 年大同算力产业用电 60.3 亿 kWh、同比 +39.48%，超过煤炭成为第一大用电产业；占全网负荷 26.2%。<a href="https://dt.gov.cn/dtszf/tuidonggaozhiliang/202604/6d0c659266b34e468754817f50b2211f.shtml">dt.gov.cn</a></li>
+  <li id="src-16">Meta Data Centers：《Deepening our investment in Richland Parish, Louisiana》，2026-07-13。Hyperion 园区算力容量扩至 5GW、投资超 500 亿美元。<a href="https://datacenters.atmeta.com/2026/07/deepening-our-investment-in-richland-parish-louisiana/">datacenters.atmeta.com</a></li>
+  <li id="src-17">Verite News（2026-12-16）、POLITICO Pro（2026-12-16）、Baxtel（2026-12-17）：路易斯安那州公共服务委员会批准 Entergy 为 Meta Hyperion 建设 7 座天然气电厂、合计约 5.2GW，配套计划约 150 亿美元；园区需求约 4,500 MW。<a href="https://veritenews.org/2026/12/16/entergy-power-plant-meta-data-center-richland-parish-public-service-commission-louisiana/">veritenews.org</a> · <a href="https://baxtel.com/news/louisiana-psc-approves-5-278mw-of-gas-plants-for-meta-s-hyperion-campus">baxtel.com</a></li>
+  <li id="src-18">W. S. Jevons：《The Coal Question》（1865）。<a href="https://en.wikipedia.org/wiki/The_Coal_Question">en.wikipedia.org/wiki/The_Coal_Question</a></li>
+</ol>
+</section>
+
+<footer>
+  <p>本页为产业观察与结构性分析，所引公司名称仅作案例说明，不构成任何证券的推荐或投资建议。2026–2030 年的成本推演与 2030 年后的拐点判断为本页基于公开数据的推断，已在文中标注；实际结果取决于技术迭代、需求渗透、电力供给与监管政策的变化。</p>
+  <p>整理于 2026-12-23 · <a href="/">返回首页</a></p>
+</footer>
+
+</main>
+</body>
+</html>

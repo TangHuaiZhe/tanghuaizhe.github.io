@@ -19,7 +19,7 @@ description: 投资研究、数学与机器学习课程、工程实践和生活�
         </a>
       </div>
       <dl class="hero__facts" aria-label="站点内容概览">
-        <div><dt>已发布项目</dt><dd>17</dd></div>
+        <div><dt>已发布项目</dt><dd>18</dd></div>
         <div><dt>内容主题</dt><dd>5</dd></div>
         <div><dt>主要形式</dt><dd>研究 · 课程 · 工具</dd></div>
       </dl>
@@ -28,7 +28,7 @@ description: 投资研究、数学与机器学习课程、工程实践和生活�
 
   <nav class="category-nav" aria-label="内容分类">
     <div class="shell category-nav__inner">
-      <a href="#research"><span>投资与数据</span><small>05</small></a>
+      <a href="#research"><span>投资与数据</span><small>06</small></a>
       <a href="#math-ai"><span>数学与机器学习</span><small>06</small></a>
       <a href="#engineering"><span>工程课程</span><small>02</small></a>
       <a href="#thinking"><span>思维与认知</span><small>01</small></a>
@@ -46,9 +46,17 @@ description: 投资研究、数学与机器学习课程、工程实践和生活�
     <section class="project-group" id="research" aria-labelledby="research-title">
       <header class="project-group__header">
         <div><p>01 / Research &amp; Data</p><h2 id="research-title">投资与数据</h2></div>
-        <span>5 个项目</span>
+        <span>6 个项目</span>
       </header>
       <div class="project-grid">
+        <article class="project-card">
+          <a href="/ai-inference-power-jevons/">
+            <div class="project-card__meta"><span>产业观察</span><span>AI 算力</span></div>
+            <h3>AI 推理成本下降与电力需求暴涨</h3>
+            <p>从 Gemini、OpenRouter、西部算力枢纽与 Meta Hyperion 四个案例，拆解杰文斯悖论：单次能耗降 33 倍，为什么总用电反而涨得更快。</p>
+            <span class="project-card__action">阅读研究 <span aria-hidden="true">→</span></span>
+          </a>
+        </article>
         <article class="project-card">
           <a href="/consumption-tax-reform/">
             <div class="project-card__meta"><span>税制研究</span><span>行业影响</span></div>
