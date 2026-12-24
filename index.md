@@ -31,7 +31,7 @@ description: 投资研究、数学与机器学习课程、工程实践和生活�
       <a href="#research"><span>投资与数据</span><small>06</small></a>
       <a href="#math-ai"><span>数学与机器学习</span><small>06</small></a>
       <a href="#engineering"><span>工程课程</span><small>02</small></a>
-      <a href="#thinking"><span>思维与认知</span><small>01</small></a>
+      <a href="#thinking"><span>思维与认知</span><small>02</small></a>
       <a href="#life"><span>生活与兴趣工具</span><small>03</small></a>
     </div>
   </nav>
@@ -185,7 +185,7 @@ description: 投资研究、数学与机器学习课程、工程实践和生活�
     <section class="project-group" id="thinking" aria-labelledby="thinking-title">
       <header class="project-group__header">
         <div><p>04 / Mental Models</p><h2 id="thinking-title">思维与认知</h2></div>
-        <span>1 个项目</span>
+        <span>2 个项目</span>
       </header>
       <div class="project-grid">
         <article class="project-card">
@@ -194,6 +194,14 @@ description: 投资研究、数学与机器学习课程、工程实践和生活�
             <h3>跨学科思维模型 100 讲</h3>
             <p>按课程章节理解关键思维模型，并把模型连接到实际审查方法。</p>
             <span class="project-card__action">查看课程 <span aria-hidden="true">→</span></span>
+          </a>
+        </article>
+        <article class="project-card">
+          <a href="/reading/">
+            <div class="project-card__meta"><span>读书笔记</span><span>15 个主题</span></div>
+            <h3>读书笔记：按主题归档的书籍解读</h3>
+            <p>阅读方法、思维与决策、经济学、历史、人物传记等 15 个主题的书目与深度解读，按 Notion 主题阅读库的结构整理。</p>
+            <span class="project-card__action">进入书架 <span aria-hidden="true">→</span></span>
           </a>
         </article>
       </div>
