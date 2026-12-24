@@ -1,7 +1,7 @@
 ---
 layout: home
 title: 个人知识站
-description: 投资研究、数学与机器学习课程、工程实践和生活工具。
+description: 投资研究、数学与机器学习课程、工程实践、人文课程和生活工具。
 ---
 
 <main id="main-content">
@@ -10,7 +10,7 @@ description: 投资研究、数学与机器学习课程、工程实践和生活�
       <div class="hero__copy">
         <p class="eyebrow">NullPointException · 个人知识站</p>
         <h1>研究清楚，<br>再把它做成能用的东西。</h1>
-        <p class="hero__summary">这里收录我的投资研究、数学与机器学习课程、工程知识体系，以及从真实需求出发做成的工具。</p>
+        <p class="hero__summary">这里收录我的投资研究、数学与机器学习课程、工程知识体系、一门讲电影的课，以及从真实需求出发做成的工具。</p>
         <a class="primary-link" href="#project-directory">
           <span>按主题浏览</span>
           <svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none">
@@ -19,8 +19,8 @@ description: 投资研究、数学与机器学习课程、工程实践和生活�
         </a>
       </div>
       <dl class="hero__facts" aria-label="站点内容概览">
-        <div><dt>已发布项目</dt><dd>18</dd></div>
-        <div><dt>内容主题</dt><dd>5</dd></div>
+        <div><dt>已发布项目</dt><dd>19</dd></div>
+        <div><dt>内容主题</dt><dd>6</dd></div>
         <div><dt>主要形式</dt><dd>研究 · 课程 · 工具</dd></div>
       </dl>
     </div>
@@ -33,6 +33,7 @@ description: 投资研究、数学与机器学习课程、工程实践和生活�
       <a href="#engineering"><span>工程课程</span><small>02</small></a>
       <a href="#thinking"><span>思维与认知</span><small>02</small></a>
       <a href="#life"><span>生活与兴趣工具</span><small>03</small></a>
+      <a href="#arts"><span>人文与艺术</span><small>01</small></a>
     </div>
   </nav>
 
@@ -235,6 +236,23 @@ description: 投资研究、数学与机器学习课程、工程实践和生活�
             <h3>GT7 赛道驾驶原理与训练追踪</h3>
             <p>学习车辆动态，记录纽博格林北环训练过程并完成复盘。</p>
             <span class="project-card__action">访问站点 <span aria-hidden="true">↗</span></span>
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <section class="project-group" id="arts" aria-labelledby="arts-title">
+      <header class="project-group__header">
+        <div><p>06 / Humanities &amp; Arts</p><h2 id="arts-title">人文与艺术</h2></div>
+        <span>1 个项目</span>
+      </header>
+      <div class="project-grid">
+        <article class="project-card">
+          <a href="/film-appreciation-course/">
+            <div class="project-card__meta"><span>人文课程</span><span>12 讲</span></div>
+            <h3>如何看懂一部电影：学院派观影课</h3>
+            <p>从镜头、场面调度、光色、剪辑、声音到叙事与理论，十二讲建立可证伪的影片分析方法，附分讲片单、术语表和带参考答案的练习册。</p>
+            <span class="project-card__action">查看课程 <span aria-hidden="true">→</span></span>
           </a>
         </article>
       </div>
