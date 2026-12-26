@@ -52,6 +52,8 @@ def build_index(manifest):
                     "id": page_id,
                     "slug": s,
                     "url": f"https://app.notion.com/p/{page_id}",
+                    # page_id 以 local: 开头表示本站自有笔记，没有 Notion 原文页
+                    "local": page_id.startswith("local:"),
                     "topic": t["name"],
                     "topic_slug": tslug,
                     "topic_icon": t["icon"],
@@ -361,10 +363,14 @@ def topic_page(t, idx, topics):
 
 
 def note_page(b, body_html):
+    if b.get("local"):
+        source = "本站原创深度阅读报告 · 未使用原书全文"
+    else:
+        source = f'搬运自 Notion · <a href="{b["url"]}" target="_blank" rel="noopener">查看原文</a>'
     content = f"""<header class="top">
 <p class="crumb"><a href="{SITE_BASE}/">读书笔记</a> / <a href="{SITE_BASE}/topic/{b['topic_slug']}/">{b['topic_icon']} {html.escape(b['topic'])}</a></p>
 <h1>{html.escape(b["title"])}</h1>
-<p class="meta">搬运自 Notion · <a href="{b["url"]}" target="_blank" rel="noopener">查看原文</a></p>
+<p class="meta">{source}</p>
 </header>
 <article class="prose">
 {body_html}
