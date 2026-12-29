@@ -19,7 +19,7 @@ description: 投资研究、数学与机器学习课程、工程实践、人文�
         </a>
       </div>
       <dl class="hero__facts" aria-label="站点内容概览">
-        <div><dt>已发布项目</dt><dd>20</dd></div>
+        <div><dt>已发布项目</dt><dd>21</dd></div>
         <div><dt>内容主题</dt><dd>6</dd></div>
         <div><dt>主要形式</dt><dd>研究 · 课程 · 工具</dd></div>
       </dl>
@@ -28,7 +28,7 @@ description: 投资研究、数学与机器学习课程、工程实践、人文�
 
   <nav class="category-nav" aria-label="内容分类">
     <div class="shell category-nav__inner">
-      <a href="#research"><span>投资与数据</span><small>06</small></a>
+      <a href="#research"><span>投资与数据</span><small>07</small></a>
       <a href="#math-ai"><span>数学与机器学习</span><small>06</small></a>
       <a href="#engineering"><span>工程课程</span><small>03</small></a>
       <a href="#thinking"><span>思维与认知</span><small>02</small></a>
@@ -47,9 +47,17 @@ description: 投资研究、数学与机器学习课程、工程实践、人文�
     <section class="project-group" id="research" aria-labelledby="research-title">
       <header class="project-group__header">
         <div><p>01 / Research &amp; Data</p><h2 id="research-title">投资与数据</h2></div>
-        <span>6 个项目</span>
+        <span>7 个项目</span>
       </header>
       <div class="project-grid">
+        <article class="project-card">
+          <a href="/wechat-ai-agent-ecosystem/">
+            <div class="project-card__meta"><span>平台战略</span><span>AI Agent</span></div>
+            <h3>AI 会怎样改变微信？超级 App 的护城河与 Agent 时代的入口之争</h3>
+            <p>从 App-centric 到 Agent-centric，分析 AI 如何改变社交关系、信息发现、服务调用和交易入口，以及腾讯小微的战略意义。</p>
+            <span class="project-card__action">阅读研究 <span aria-hidden="true">→</span></span>
+          </a>
+        </article>
         <article class="project-card">
           <a href="/ai-inference-power-jevons/">
             <div class="project-card__meta"><span>产业观察</span><span>AI 算力</span></div>
