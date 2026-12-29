@@ -19,7 +19,7 @@ description: 投资研究、数学与机器学习课程、工程实践、人文�
         </a>
       </div>
       <dl class="hero__facts" aria-label="站点内容概览">
-        <div><dt>已发布项目</dt><dd>19</dd></div>
+        <div><dt>已发布项目</dt><dd>20</dd></div>
         <div><dt>内容主题</dt><dd>6</dd></div>
         <div><dt>主要形式</dt><dd>研究 · 课程 · 工具</dd></div>
       </dl>
@@ -30,7 +30,7 @@ description: 投资研究、数学与机器学习课程、工程实践、人文�
     <div class="shell category-nav__inner">
       <a href="#research"><span>投资与数据</span><small>06</small></a>
       <a href="#math-ai"><span>数学与机器学习</span><small>06</small></a>
-      <a href="#engineering"><span>工程课程</span><small>02</small></a>
+      <a href="#engineering"><span>工程课程</span><small>03</small></a>
       <a href="#thinking"><span>思维与认知</span><small>02</small></a>
       <a href="#life"><span>生活与兴趣工具</span><small>03</small></a>
       <a href="#arts"><span>人文与艺术</span><small>01</small></a>
@@ -161,9 +161,9 @@ description: 投资研究、数学与机器学习课程、工程实践、人文�
     <section class="project-group" id="engineering" aria-labelledby="engineering-title">
       <header class="project-group__header">
         <div><p>03 / Engineering</p><h2 id="engineering-title">工程课程</h2></div>
-        <span>2 个项目</span>
+        <span>3 个项目</span>
       </header>
-      <div class="project-grid project-grid--two">
+      <div class="project-grid">
         <article class="project-card">
           <a href="/ai-agent-engineering-course/">
             <div class="project-card__meta"><span>工程课程</span><span>AI Agent</span></div>
@@ -178,6 +178,14 @@ description: 投资研究、数学与机器学习课程、工程实践、人文�
             <h3>AI Infra 工程师知识体系</h3>
             <p>围绕计算、互联、调度和推理，建立 AI 基础设施的完整知识框架。</p>
             <span class="project-card__action">查看课程 <span aria-hidden="true">→</span></span>
+          </a>
+        </article>
+        <article class="project-card">
+          <a href="/deepseek-core-operators/">
+            <div class="project-card__meta"><span>工程笔记</span><span>AI 算子</span></div>
+            <h3>DeepSeek 的核心算子</h3>
+            <p>从 Operator、GPU Kernel 到 MLA、MoE 和算子融合，理解模型计算如何映射到 GPU 硬件。</p>
+            <span class="project-card__action">阅读笔记 <span aria-hidden="true">→</span></span>
           </a>
         </article>
       </div>
